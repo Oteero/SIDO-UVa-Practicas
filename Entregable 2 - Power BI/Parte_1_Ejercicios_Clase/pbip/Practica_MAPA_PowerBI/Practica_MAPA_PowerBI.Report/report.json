@@ -1,0 +1,80 @@
+{
+  "id": 0,
+  "resourcePackages": [],
+  "sections": [
+    {
+      "id": 0,
+      "name": "ReportSection1",
+      "displayName": "FRUTACOR SA - Ventas 2023",
+      "ordinal": 0,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 16,
+          "z": 1,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\":\"kpiFrutUds\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":16,\"z\":1,\"width\":300,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Fact_Ventas.Unidades Vendidas\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Unidades Vendidas\"},\"Name\":\"Fact_Ventas.Unidades Vendidas\"}]},\"objects\":{\"labels\":[{\"properties\":{\"labelDisplayUnits\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Unidades Vendidas (2023)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 335,
+          "y": 16,
+          "z": 2,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\":\"kpiFrutLider\",\"layouts\":[{\"id\":0,\"position\":{\"x\":335,\"y\":16,\"z\":2,\"width\":300,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Fact_Ventas.Unidades Producto Líder\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Unidades Producto Líder\"},\"Name\":\"Fact_Ventas.Unidades Producto Líder\"}]},\"objects\":{\"labels\":[{\"properties\":{\"labelDisplayUnits\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Unidades Producto Líder'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 16,
+          "z": 3,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\":\"slicerFrutProd\",\"layouts\":[{\"id\":0,\"position\":{\"x\":650,\"y\":16,\"z\":3,\"width\":300,\"height\":110}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Dim_Productos.Descripción Producto\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Dim_Productos\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Descripción Producto\"},\"Name\":\"Dim_Productos.Descripción Producto\"}]},\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Producto'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 965,
+          "y": 16,
+          "z": 4,
+          "width": 295,
+          "height": 110,
+          "config": "{\"name\":\"slicerFrutProv\",\"layouts\":[{\"id\":0,\"position\":{\"x\":965,\"y\":16,\"z\":4,\"width\":295,\"height\":110}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Dim_Geografia.Provincia\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"g\",\"Entity\":\"Dim_Geografia\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"g\"}},\"Property\":\"Provincia\"},\"Name\":\"Dim_Geografia.Provincia\"}]},\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Provincia'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 140,
+          "z": 5,
+          "width": 615,
+          "height": 560,
+          "config": "{\"name\":\"mapFrutacor\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":140,\"z\":5,\"width\":615,\"height\":560}}],\"singleVisual\":{\"visualType\":\"map\",\"projections\":{\"Y\":[{\"queryRef\":\"Dim_Geografia.Latitud\"}],\"X\":[{\"queryRef\":\"Dim_Geografia.Longitud\"}],\"Size\":[{\"queryRef\":\"Fact_Ventas.Unidades Vendidas\"}],\"Tooltips\":[{\"queryRef\":\"Dim_Geografia.Provincia\"},{\"queryRef\":\"Dim_Geografia.Capital_Prov\"},{\"queryRef\":\"Fact_Ventas.% sobre Total\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"g\",\"Entity\":\"Dim_Geografia\",\"Type\":0},{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"g\"}},\"Property\":\"Latitud\"},\"Name\":\"Dim_Geografia.Latitud\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"g\"}},\"Property\":\"Longitud\"},\"Name\":\"Dim_Geografia.Longitud\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Unidades Vendidas\"},\"Name\":\"Fact_Ventas.Unidades Vendidas\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"g\"}},\"Property\":\"Provincia\"},\"Name\":\"Dim_Geografia.Provincia\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"g\"}},\"Property\":\"Capital_Prov\"},\"Name\":\"Dim_Geografia.Capital_Prov\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"% sobre Total\"},\"Name\":\"Fact_Ventas.% sobre Total\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Mapa de Ventas por Provincia (FRUTACOR SA)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 140,
+          "z": 6,
+          "width": 610,
+          "height": 270,
+          "config": "{\"name\":\"barFrutProd\",\"layouts\":[{\"id\":0,\"position\":{\"x\":650,\"y\":140,\"z\":6,\"width\":610,\"height\":270}}],\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Dim_Productos.Descripción Producto\",\"active\":true}],\"Y\":[{\"queryRef\":\"Fact_Ventas.Unidades Vendidas\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Dim_Productos\",\"Type\":0},{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Descripción Producto\"},\"Name\":\"Dim_Productos.Descripción Producto\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Unidades Vendidas\"},\"Name\":\"Fact_Ventas.Unidades Vendidas\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Unidades Vendidas\"}}}]},\"objects\":{\"labels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Ventas por Producto'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 425,
+          "z": 7,
+          "width": 610,
+          "height": 275,
+          "config": "{\"name\":\"lineFrutMes\",\"layouts\":[{\"id\":0,\"position\":{\"x\":650,\"y\":425,\"z\":7,\"width\":610,\"height\":275}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Dim_Calendario_Mapa.Anio_Mes\",\"active\":true}],\"Y\":[{\"queryRef\":\"Fact_Ventas.Unidades Vendidas\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"c\",\"Entity\":\"Dim_Calendario_Mapa\",\"Type\":0},{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"Anio_Mes\"},\"Name\":\"Dim_Calendario_Mapa.Anio_Mes\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Unidades Vendidas\"},\"Name\":\"Fact_Ventas.Unidades Vendidas\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"Anio_Mes\"}}}]},\"objects\":{\"labels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Evolución Mensual de Ventas (2023)'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    }
+  ],
+  "config": "{\"version\":\"5.55\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY18SU07\",\"version\":\"3.22\",\"type\":2}},\"activeSectionIndex\":0}"
+}

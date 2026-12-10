@@ -1,0 +1,9 @@
+{
+  "version": "4.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../PowerQuery_y_Mapas.SemanticModel"
+    },
+    "byConnection": null
+  }
+}

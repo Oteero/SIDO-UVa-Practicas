@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Historial y KPIs · Notas de clientes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+  <main class="pagina">
+    <header class="cabecera">
+      <div class="cabecera-fila">
+        <div>
+          <p class="marca"><span aria-hidden="true"></span> Atención al cliente · Panel CRM</p>
+          <h1>Historial y KPIs</h1>
+          <p class="introduccion">Expedientes JSON almacenados en Azure Blob Storage y métricas agregadas en vivo.</p>
+        </div>
+        <nav class="nav-principal" aria-label="Navegación principal">
+          <a href="{{ url_for('inicio') }}" class="nav-enlace">Procesar nota</a>
+          <a href="{{ url_for('historial') }}" class="nav-enlace activo">Historial y KPIs</a>
+        </nav>
+      </div>
+    </header>
+
+    {% if avisos %}
+    <aside class="aviso">
+      <strong>Modo simulado</strong>
+      <p>Servicios sin configurar o con <code>MODO_SIMULADO=1</code>: {{ avisos | join(', ') }}. Mostrando expedientes locales.</p>
+    </aside>
+    {% endif %}
+
+    {% if error %}
+    <p class="alerta" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <section aria-label="Indicadores principales">
+      <h2>Indicadores generales</h2>
+      <div class="kpis-grid">
+        <article class="tarjeta kpi-card">
+          <p class="kpi-etiqueta">Expedientes guardados</p>
+          <p class="kpi-valor">{{ resumen.total }}</p>
+        </article>
+        <article class="tarjeta kpi-card">
+          <p class="kpi-etiqueta">Procesados 100 % Azure real</p>
+          <p class="kpi-valor">{{ resumen.azure_real }}</p>
+        </article>
+        <article class="tarjeta kpi-card">
+          <p class="kpi-etiqueta">Categoría principal</p>
+          <p class="kpi-valor kpi-texto">{{ resumen.tipo_principal | capitalize }}</p>
+        </article>
+        <article class="tarjeta kpi-card">
+          <p class="kpi-etiqueta">Idiomas detectados</p>
+          <p class="kpi-valor">{{ resumen.idiomas_unicos }}</p>
+        </article>
+      </div>
+
+      {% if resumen.total > 0 %}
+      <div class="distribucion-grid">
+        <article class="tarjeta">
+          <h3>Por categoría</h3>
+          <ul class="lista-metricas">
+            {% for clave, valor in resumen.por_tipo.items() %}
+            <li>
+              <div class="metrica-etiquetas">
+                <span>{{ clave | capitalize }}</span>
+                <span>{{ valor }}</span>
+              </div>
+              <div class="barra-fondo">
+                <div class="barra-relleno" style="width: {{ (valor * 100 // resumen.total) }}%"></div>
+              </div>
+            </li>
+            {% endfor %}
+          </ul>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Por sentimiento</h3>
+          <ul class="lista-metricas">
+            {% for clave, valor in resumen.por_sentimiento.items() %}
+            <li>
+              <div class="metrica-etiquetas">
+                <span>{{ clave | capitalize }}</span>
+                <span>{{ valor }}</span>
+              </div>
+              <div class="barra-fondo">
+                <div class="barra-relleno" style="width: {{ (valor * 100 // resumen.total) }}%"></div>
+              </div>
+            </li>
+            {% endfor %}
+          </ul>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Por idioma</h3>
+          <ul class="lista-metricas">
+            {% for clave, valor in resumen.por_idioma.items() %}
+            <li>
+              <div class="metrica-etiquetas">
+                <span><code>{{ clave }}</code></span>
+                <span>{{ valor }}</span>
+              </div>
+              <div class="barra-fondo">
+                <div class="barra-relleno" style="width: {{ (valor * 100 // resumen.total) }}%"></div>
+              </div>
+            </li>
+            {% endfor %}
+          </ul>
+        </article>
+      </div>
+      {% endif %}
+    </section>
+
+    <section aria-label="Listado de expedientes">
+      <div class="seccion-cabecera">
+        <h2>Expedientes recientes ({{ expedientes | length }})</h2>
+        <div class="filtros-tipo" role="group" aria-label="Filtrar por categoría">
+          <a href="{{ url_for('historial') }}" class="filtro-pill {% if not tipo_filtro %}activo{% endif %}">Todas</a>
+          <a href="{{ url_for('historial', tipo='queja') }}" class="filtro-pill {% if tipo_filtro == 'queja' %}activo{% endif %}">Queja</a>
+          <a href="{{ url_for('historial', tipo='baja') }}" class="filtro-pill {% if tipo_filtro == 'baja' %}activo{% endif %}">Baja</a>
+          <a href="{{ url_for('historial', tipo='sugerencia') }}" class="filtro-pill {% if tipo_filtro == 'sugerencia' %}activo{% endif %}">Sugerencia</a>
+          <a href="{{ url_for('historial', tipo='consulta') }}" class="filtro-pill {% if tipo_filtro == 'consulta' %}activo{% endif %}">Consulta</a>
+          <a href="{{ url_for('historial', tipo='felicitacion') }}" class="filtro-pill {% if tipo_filtro == 'felicitacion' %}activo{% endif %}">Felicitación</a>
+        </div>
+      </div>
+
+      {% if not expedientes %}
+      <article class="tarjeta">
+        <p class="detalle">No hay expedientes registrados{% if tipo_filtro %} para la categoría «{{ tipo_filtro }}»{% endif %}.</p>
+      </article>
+      {% else %}
+      <div class="lista-expedientes">
+        {% for exp in expedientes %}
+        {% set idioma = (exp.traduccion or {}).get('idioma', '—') %}
+        {% set etiqueta_sent = (exp.analisis or {}).get('etiqueta', '—') %}
+        {% set tipo_exp = exp.tipo or 'consulta' %}
+        <article class="tarjeta expediente-item">
+          <div class="expediente-cabecera">
+            <div>
+              <h3>{{ exp.archivo_original or exp.blob_imagen or exp.nombre_json }}</h3>
+              <p class="detalle expediente-meta">
+                <span>{{ (exp.fecha_utc or '')[:19] | replace('T', ' ') }} UTC</span>
+                · <span>Idioma: <code>{{ idioma }}</code></span>
+                · <span>Sentimiento: <strong>{{ etiqueta_sent }}</strong></span>
+                {% if exp.servicios_simulados %}
+                · <span>Simulado: {{ exp.servicios_simulados | join(', ') }}</span>
+                {% else %}
+                · <span>100 % Azure real</span>
+                {% endif %}
+              </p>
+            </div>
+            <div class="expediente-acciones">
+              <span class="tipo tipo-badge tipo-{{ tipo_exp }}">{{ tipo_exp | capitalize }}</span>
+              {% if exp.nombre_json %}
+              <a class="enlace-json" href="{{ url_for('descargar_expediente', nombre_json=exp.nombre_json) }}">Descargar JSON</a>
+              {% endif %}
+            </div>
+          </div>
+
+          <details class="detalle-expediente">
+            <summary>Ver OCR, traducción, frases clave y borrador de respuesta</summary>
+            <div class="detalle-cuerpo">
+              <div class="idiomas-respuesta">
+                <div>
+                  <h4>OCR original</h4>
+                  <p class="texto-nota">{{ exp.ocr or '—' }}</p>
+                </div>
+                <div>
+                  <h4>Traducción al español</h4>
+                  <p class="texto-nota">{{ (exp.traduccion or {}).get('texto_es') or '—' }}</p>
+                </div>
+              </div>
+              {% if (exp.analisis or {}).get('frases') %}
+              <p class="detalle"><strong>Frases clave:</strong> {{ exp.analisis.frases | join(' · ') }}</p>
+              {% endif %}
+              <div class="idiomas-respuesta">
+                <div>
+                  <h4>Borrador al cliente ({{ idioma }})</h4>
+                  <p class="texto-nota">{{ exp.respuesta or '—' }}</p>
+                </div>
+                <div>
+                  <h4>Borrador en español</h4>
+                  <p class="texto-nota">{{ exp.respuesta_es or '—' }}</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </section>
+
+    <footer class="autor-pie">
+      <p>Sergio Otero García · SIDO · Universidad de Valladolid</p>
+    </footer>
+  </main>
+</body>
+</html>

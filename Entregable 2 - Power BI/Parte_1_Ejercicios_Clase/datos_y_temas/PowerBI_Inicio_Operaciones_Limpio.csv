@@ -1,0 +1,136 @@
+Fecha,Anio,Mes_Num,Anio_Mes,Operacion,Propiedad,Ciudad,Pais,Precio_USD
+2023-11-01,2023,11,2023-11,Venta,Casa,Barcelona,España,720000
+2023-11-01,2023,11,2023-11,Alquiler,Apartamento,Londres,Reino Unido,2100
+2023-11-01,2023,11,2023-11,Venta,Apartamento,Londres,Reino Unido,280000
+2023-11-01,2023,11,2023-11,Venta,Casa,París,Francia,500000
+2023-11-05,2023,11,2023-11,Venta,Local comercial,Berlín,Alemania,280000
+2023-11-05,2023,11,2023-11,Alquiler,Apartamento,Londres,Reino Unido,2000
+2023-11-05,2023,11,2023-11,Alquiler,Apartamento,París,Francia,2000
+2023-11-05,2023,11,2023-11,Alquiler,Apartamento,Roma,Italia,2700
+2023-11-10,2023,11,2023-11,Venta,Local comercial,Berlín,Alemania,300000
+2023-11-10,2023,11,2023-11,Venta,Casa,Ámsterdam,Países Bajos,560000
+2023-11-10,2023,11,2023-11,Venta,Local comercial,Ámsterdam,Países Bajos,350000
+2023-11-10,2023,11,2023-11,Venta,Casa,Ámsterdam,Países Bajos,620000
+2023-11-15,2023,11,2023-11,Alquiler,Apartamento,Barcelona,España,1800
+2023-11-15,2023,11,2023-11,Alquiler,Apartamento,Londres,Reino Unido,1900
+2023-11-15,2023,11,2023-11,Alquiler,Apartamento,Madrid,España,1800
+2023-11-15,2023,11,2023-11,Alquiler,Apartamento,París,Francia,1900
+2023-11-20,2023,11,2023-11,Venta,Apartamento,Barcelona,España,320000
+2023-11-20,2023,11,2023-11,Venta,Apartamento,Berlín,Alemania,350000
+2023-11-20,2023,11,2023-11,Venta,Apartamento,París,Francia,290000
+2023-11-20,2023,11,2023-11,Venta,Casa,Roma,Italia,450000
+2023-11-25,2023,11,2023-11,Venta,Casa,Berlín,Alemania,540000
+2023-11-25,2023,11,2023-11,Venta,Casa,Roma,Italia,480000
+2023-11-25,2023,11,2023-11,Venta,Casa,Roma,Italia,550000
+2023-11-25,2023,11,2023-11,Alquiler,Apartamento,Ámsterdam,Países Bajos,2200
+2023-12-01,2023,12,2023-12,Alquiler,Casa,Barcelona,España,4500
+2023-12-01,2023,12,2023-12,Alquiler,Casa,Londres,Reino Unido,4500
+2023-12-01,2023,12,2023-12,Alquiler,Casa,Londres,Reino Unido,4100
+2023-12-01,2023,12,2023-12,Alquiler,Casa,Madrid,España,4200
+2023-12-05,2023,12,2023-12,Alquiler,Apartamento,París,Francia,2300
+2023-12-05,2023,12,2023-12,Venta,Apartamento,París,Francia,250000
+2023-12-05,2023,12,2023-12,Venta,Apartamento,París,Francia,290000
+2023-12-05,2023,12,2023-12,Venta,Apartamento,Ámsterdam,Países Bajos,310000
+2023-12-10,2023,12,2023-12,Venta,Local comercial,Londres,Reino Unido,220000
+2023-12-10,2023,12,2023-12,Venta,Local comercial,Madrid,España,200000
+2023-12-10,2023,12,2023-12,Venta,Local comercial,Madrid,España,180000
+2023-12-10,2023,12,2023-12,Venta,Local comercial,Roma,Italia,190000
+2023-12-15,2023,12,2023-12,Alquiler,Apartamento,Barcelona,España,2000
+2023-12-15,2023,12,2023-12,Alquiler,Apartamento,Berlín,Alemania,1600
+2023-12-15,2023,12,2023-12,Alquiler,Apartamento,Berlín,Alemania,1700
+2023-12-15,2023,12,2023-12,Venta,Apartamento,Ámsterdam,Países Bajos,380000
+2023-12-20,2023,12,2023-12,Alquiler,Casa,Barcelona,España,5000
+2023-12-20,2023,12,2023-12,Alquiler,Casa,Londres,Reino Unido,4300
+2023-12-20,2023,12,2023-12,Alquiler,Apartamento,Roma,Italia,2600
+2023-12-20,2023,12,2023-12,Alquiler,Casa,Ámsterdam,Países Bajos,4600
+2023-12-25,2023,12,2023-12,Venta,Casa,Londres,Reino Unido,620000
+2023-12-25,2023,12,2023-12,Venta,Apartamento,París,Francia,270000
+2023-12-25,2023,12,2023-12,Venta,Apartamento,Roma,Italia,350000
+2023-12-25,2023,12,2023-12,Venta,Apartamento,Roma,Italia,320000
+2024-01-01,2024,1,2024-01,Venta,Casa,Berlín,Alemania,610000
+2024-01-01,2024,1,2024-01,Venta,Casa,Londres,Reino Unido,600000
+2024-01-01,2024,1,2024-01,Venta,Casa,Londres,Reino Unido,640000
+2024-01-01,2024,1,2024-01,Venta,Apartamento,París,Francia,250000
+2024-01-05,2024,1,2024-01,Alquiler,Apartamento,Madrid,España,2000
+2024-01-05,2024,1,2024-01,Alquiler,Apartamento,Madrid,España,2200
+2024-01-05,2024,1,2024-01,Alquiler,Apartamento,París,Francia,2400
+2024-01-10,2024,1,2024-01,Venta,Local comercial,Berlín,Alemania,210000
+2024-01-10,2024,1,2024-01,Venta,Local comercial,Madrid,España,180000
+2024-01-10,2024,1,2024-01,Venta,Local comercial,Madrid,España,200000
+2024-01-10,2024,1,2024-01,Venta,Local comercial,Ámsterdam,Países Bajos,230000
+2024-02-15,2024,2,2024-02,Alquiler,Apartamento,Barcelona,España,1700
+2024-02-15,2024,2,2024-02,Alquiler,Apartamento,Berlín,Alemania,1700
+2024-02-15,2024,2,2024-02,Alquiler,Apartamento,Berlín,Alemania,1600
+2024-02-15,2024,2,2024-02,Alquiler,Apartamento,Londres,Reino Unido,1800
+2024-02-20,2024,2,2024-02,Venta,Casa,Barcelona,España,480000
+2024-02-20,2024,2,2024-02,Venta,Casa,Ámsterdam,Países Bajos,480000
+2024-02-20,2024,2,2024-02,Venta,Casa,Ámsterdam,Países Bajos,450000
+2024-02-25,2024,2,2024-02,Venta,Apartamento,Barcelona,España,280000
+2024-02-25,2024,2,2024-02,Venta,Apartamento,Barcelona,España,330000
+2024-02-25,2024,2,2024-02,Venta,Apartamento,Roma,Italia,320000
+2024-03-01,2024,3,2024-03,Alquiler,Apartamento,París,Francia,2100
+2024-03-01,2024,3,2024-03,Alquiler,Apartamento,París,Francia,2000
+2024-03-01,2024,3,2024-03,Alquiler,Apartamento,Roma,Italia,2300
+2024-03-01,2024,3,2024-03,Alquiler,Apartamento,Roma,Italia,2200
+2024-03-05,2024,3,2024-03,Venta,Casa,Berlín,Alemania,530000
+2024-03-05,2024,3,2024-03,Venta,Casa,Londres,Reino Unido,520000
+2024-03-05,2024,3,2024-03,Venta,Casa,Londres,Reino Unido,530000
+2024-03-05,2024,3,2024-03,Venta,Casa,Londres,Reino Unido,570000
+2024-03-10,2024,3,2024-03,Alquiler,Local comercial,Berlín,Alemania,3500
+2024-03-10,2024,3,2024-03,Alquiler,Local comercial,París,Francia,3500
+2024-03-10,2024,3,2024-03,Venta,Local comercial,París,Francia,320000
+2024-03-10,2024,3,2024-03,Alquiler,Local comercial,Ámsterdam,Países Bajos,3600
+2024-03-15,2024,3,2024-03,Alquiler,Apartamento,Madrid,España,1900
+2024-03-15,2024,3,2024-03,Alquiler,Apartamento,Madrid,España,1800
+2024-03-20,2024,3,2024-03,Venta,Casa,Barcelona,España,650000
+2024-03-20,2024,3,2024-03,Venta,Casa,Barcelona,España,680000
+2024-03-20,2024,3,2024-03,Venta,Casa,Barcelona,España,670000
+2024-03-20,2024,3,2024-03,Alquiler,Casa,Berlín,Alemania,5500
+2024-03-25,2024,3,2024-03,Venta,Apartamento,París,Francia,340000
+2024-03-25,2024,3,2024-03,Venta,Apartamento,Ámsterdam,Países Bajos,380000
+2024-03-25,2024,3,2024-03,Venta,Apartamento,Ámsterdam,Países Bajos,390000
+2024-04-01,2024,4,2024-04,Venta,Casa,Barcelona,España,650000
+2024-04-01,2024,4,2024-04,Venta,Apartamento,Roma,Italia,260000
+2024-04-01,2024,4,2024-04,Venta,Apartamento,Roma,Italia,280000
+2024-04-01,2024,4,2024-04,Venta,Apartamento,Roma,Italia,250000
+2024-04-05,2024,4,2024-04,Alquiler,Apartamento,Londres,Reino Unido,2000
+2024-04-05,2024,4,2024-04,Alquiler,Apartamento,Londres,Reino Unido,2100
+2024-04-05,2024,4,2024-04,Alquiler,Apartamento,Roma,Italia,2500
+2024-04-10,2024,4,2024-04,Venta,Local comercial,Londres,Reino Unido,220000
+2024-04-10,2024,4,2024-04,Venta,Local comercial,Madrid,España,190000
+2024-04-10,2024,4,2024-04,Venta,Local comercial,Madrid,España,180000
+2024-04-10,2024,4,2024-04,Venta,Local comercial,París,Francia,220000
+2024-04-15,2024,4,2024-04,Alquiler,Apartamento,Berlín,Alemania,1700
+2024-04-15,2024,4,2024-04,Alquiler,Apartamento,Berlín,Alemania,1600
+2024-04-15,2024,4,2024-04,Venta,Apartamento,París,Francia,260000
+2024-04-20,2024,4,2024-04,Alquiler,Apartamento,Madrid,España,2000
+2024-04-20,2024,4,2024-04,Venta,Apartamento,Ámsterdam,Países Bajos,340000
+2024-04-20,2024,4,2024-04,Venta,Apartamento,Ámsterdam,Países Bajos,330000
+2024-04-20,2024,4,2024-04,Venta,Apartamento,Ámsterdam,Países Bajos,360000
+2024-04-25,2024,4,2024-04,Venta,Casa,Barcelona,España,590000
+2024-04-25,2024,4,2024-04,Venta,Casa,Barcelona,España,630000
+2024-04-25,2024,4,2024-04,Alquiler,Casa,Berlín,Alemania,6000
+2024-04-25,2024,4,2024-04,Venta,Casa,Roma,Italia,550000
+2024-05-01,2024,5,2024-05,Venta,Apartamento,Barcelona,España,290000
+2024-05-01,2024,5,2024-05,Venta,Apartamento,París,Francia,300000
+2024-05-01,2024,5,2024-05,Venta,Apartamento,Ámsterdam,Países Bajos,320000
+2024-05-05,2024,5,2024-05,Alquiler,Casa,Barcelona,España,4800
+2024-05-05,2024,5,2024-05,Alquiler,Apartamento,Londres,Reino Unido,2200
+2024-05-05,2024,5,2024-05,Alquiler,Apartamento,Londres,Reino Unido,2300
+2024-05-10,2024,5,2024-05,Alquiler,Casa,Madrid,España,3800
+2024-05-10,2024,5,2024-05,Alquiler,Apartamento,Roma,Italia,2700
+2024-05-15,2024,5,2024-05,Venta,Casa,Londres,Reino Unido,550000
+2024-05-15,2024,5,2024-05,Venta,Casa,Londres,Reino Unido,590000
+2024-05-15,2024,5,2024-05,Venta,Casa,Londres,Reino Unido,610000
+2024-05-20,2024,5,2024-05,Alquiler,Apartamento,París,Francia,2400
+2024-05-20,2024,5,2024-05,Venta,Local comercial,París,Francia,240000
+2024-05-25,2024,5,2024-05,Alquiler,Apartamento,Berlín,Alemania,1800
+2024-05-25,2024,5,2024-05,Alquiler,Apartamento,Berlín,Alemania,1900
+2024-05-25,2024,5,2024-05,Alquiler,Apartamento,Madrid,España,2100
+2024-06-01,2024,6,2024-06,Venta,Casa,Berlín,Alemania,520000
+2024-06-01,2024,6,2024-06,Venta,Local comercial,Ámsterdam,Países Bajos,250000
+2024-06-01,2024,6,2024-06,Venta,Local comercial,Ámsterdam,Países Bajos,260000
+2024-06-05,2024,6,2024-06,Venta,Casa,Roma,Italia,520000
+2024-06-05,2024,6,2024-06,Venta,Casa,Roma,Italia,550000
+2024-06-05,2024,6,2024-06,Alquiler,Apartamento,Ámsterdam,Países Bajos,2300
+2024-06-10,2024,6,2024-06,Venta,Apartamento,Barcelona,España,290000

@@ -1,0 +1,53 @@
+{
+  "id": 0,
+  "resourcePackages": [],
+  "sections": [
+    {
+      "id": 0,
+      "name": "ReportSection1",
+      "displayName": "Población Argentina",
+      "ordinal": 0,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 20,
+          "z": 1,
+          "width": 320,
+          "height": 130,
+          "config": "{\"name\":\"cardVisual01\",\"layouts\":[{\"id\":0,\"position\":{\"x\":24,\"y\":20,\"z\":1,\"width\":320,\"height\":130}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Poblacion_Argentina.Población Total\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Poblacion_Argentina\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Población Total\"},\"Name\":\"Poblacion_Argentina.Población Total\"}]},\"objects\":{\"labels\":[{\"properties\":{\"labelDisplayUnits\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Población Total (23 provincias)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 360,
+          "y": 20,
+          "z": 2,
+          "width": 284,
+          "height": 130,
+          "config": "{\"name\":\"slicerVisual01\",\"layouts\":[{\"id\":0,\"position\":{\"x\":360,\"y\":20,\"z\":2,\"width\":284,\"height\":130}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Poblacion_Argentina.Provincia\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Poblacion_Argentina\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Provincia\"},\"Name\":\"Poblacion_Argentina.Provincia\"}]},\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Filtrar por Provincia'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 170,
+          "z": 3,
+          "width": 620,
+          "height": 520,
+          "config": "{\"name\":\"mapVisual01\",\"layouts\":[{\"id\":0,\"position\":{\"x\":24,\"y\":170,\"z\":3,\"width\":620,\"height\":520}}],\"singleVisual\":{\"visualType\":\"map\",\"projections\":{\"Y\":[{\"queryRef\":\"Poblacion_Argentina.Latitud\"}],\"X\":[{\"queryRef\":\"Poblacion_Argentina.Longitud\"}],\"Size\":[{\"queryRef\":\"Poblacion_Argentina.Población Total\"}],\"Tooltips\":[{\"queryRef\":\"Poblacion_Argentina.Provincia\"},{\"queryRef\":\"Poblacion_Argentina.Capital\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Poblacion_Argentina\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Latitud\"},\"Name\":\"Poblacion_Argentina.Latitud\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Longitud\"},\"Name\":\"Poblacion_Argentina.Longitud\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Población Total\"},\"Name\":\"Poblacion_Argentina.Población Total\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Provincia\"},\"Name\":\"Poblacion_Argentina.Provincia\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Capital\"},\"Name\":\"Poblacion_Argentina.Capital\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Mapa de Población por Provincia (Argentina)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 664,
+          "y": 20,
+          "z": 4,
+          "width": 592,
+          "height": 670,
+          "config": "{\"name\":\"barChartVisual01\",\"layouts\":[{\"id\":0,\"position\":{\"x\":664,\"y\":20,\"z\":4,\"width\":592,\"height\":670}}],\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Poblacion_Argentina.Provincia\",\"active\":true}],\"Y\":[{\"queryRef\":\"Poblacion_Argentina.Población Total\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Poblacion_Argentina\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Provincia\"},\"Name\":\"Poblacion_Argentina.Provincia\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Población Total\"},\"Name\":\"Poblacion_Argentina.Población Total\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Población Total\"}}}]},\"objects\":{\"labels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Ranking de Provincias por Población'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    }
+  ],
+  "config": "{\"version\":\"5.55\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY18SU07\",\"version\":\"3.22\",\"type\":2}},\"activeSectionIndex\":0}"
+}

@@ -1,0 +1,89 @@
+{
+  "id": 0,
+  "resourcePackages": [],
+  "sections": [
+    {
+      "id": 0,
+      "name": "ReportSection1",
+      "displayName": "Ventas Clase (Abr-Sep 2024)",
+      "ordinal": 0,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 16,
+          "z": 1,
+          "width": 280,
+          "height": 110,
+          "config": "{\"name\":\"kpiUds\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":16,\"z\":1,\"width\":280,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Ventas_Clase.Total Unidades\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"v\",\"Entity\":\"Ventas_Clase\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"v\"}},\"Property\":\"Total Unidades\"},\"Name\":\"Ventas_Clase.Total Unidades\"}]},\"objects\":{\"labels\":[{\"properties\":{\"labelDisplayUnits\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Unidades Vendidas'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 315,
+          "y": 16,
+          "z": 2,
+          "width": 320,
+          "height": 110,
+          "config": "{\"name\":\"kpiFact\",\"layouts\":[{\"id\":0,\"position\":{\"x\":315,\"y\":16,\"z\":2,\"width\":320,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Ventas_Clase.Facturación Total (€)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"v\",\"Entity\":\"Ventas_Clase\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"v\"}},\"Property\":\"Facturación Total (€)\"},\"Name\":\"Ventas_Clase.Facturación Total (€)\"}]},\"objects\":{\"labels\":[{\"properties\":{\"labelDisplayUnits\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Facturación Total (€)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 16,
+          "z": 3,
+          "width": 295,
+          "height": 110,
+          "config": "{\"name\":\"slicerMes\",\"layouts\":[{\"id\":0,\"position\":{\"x\":650,\"y\":16,\"z\":3,\"width\":295,\"height\":110}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Ventas_Clase.Mes_Nombre\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"v\",\"Entity\":\"Ventas_Clase\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"v\"}},\"Property\":\"Mes_Nombre\"},\"Name\":\"Ventas_Clase.Mes_Nombre\"}]},\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Mes'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 960,
+          "y": 16,
+          "z": 4,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\":\"slicerCat\",\"layouts\":[{\"id\":0,\"position\":{\"x\":960,\"y\":16,\"z\":4,\"width\":300,\"height\":110}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Ventas_Clase.Categoría\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"v\",\"Entity\":\"Ventas_Clase\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"v\"}},\"Property\":\"Categoría\"},\"Name\":\"Ventas_Clase.Categoría\"}]},\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Categoría'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 140,
+          "z": 5,
+          "width": 605,
+          "height": 270,
+          "config": "{\"name\":\"colMesUds\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":140,\"z\":5,\"width\":605,\"height\":270}}],\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Ventas_Clase.Mes_Nombre\",\"active\":true}],\"Y\":[{\"queryRef\":\"Ventas_Clase.Total Unidades\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"v\",\"Entity\":\"Ventas_Clase\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"v\"}},\"Property\":\"Mes_Nombre\"},\"Name\":\"Ventas_Clase.Mes_Nombre\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"v\"}},\"Property\":\"Total Unidades\"},\"Name\":\"Ventas_Clase.Total Unidades\"}]},\"objects\":{\"labels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Unidades Vendidas por Mes'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 645,
+          "y": 140,
+          "z": 6,
+          "width": 615,
+          "height": 270,
+          "config": "{\"name\":\"lineMesFact\",\"layouts\":[{\"id\":0,\"position\":{\"x\":645,\"y\":140,\"z\":6,\"width\":615,\"height\":270}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Ventas_Clase.Mes_Nombre\",\"active\":true}],\"Y\":[{\"queryRef\":\"Ventas_Clase.Facturación Total (€)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"v\",\"Entity\":\"Ventas_Clase\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"v\"}},\"Property\":\"Mes_Nombre\"},\"Name\":\"Ventas_Clase.Mes_Nombre\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"v\"}},\"Property\":\"Facturación Total (€)\"},\"Name\":\"Ventas_Clase.Facturación Total (€)\"}]},\"objects\":{\"labels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Facturación Mensual (€)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 425,
+          "z": 7,
+          "width": 605,
+          "height": 275,
+          "config": "{\"name\":\"barProductos\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":425,\"z\":7,\"width\":605,\"height\":275}}],\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Ventas_Clase.Producto\",\"active\":true}],\"Y\":[{\"queryRef\":\"Ventas_Clase.Total Unidades\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"v\",\"Entity\":\"Ventas_Clase\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"v\"}},\"Property\":\"Producto\"},\"Name\":\"Ventas_Clase.Producto\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"v\"}},\"Property\":\"Total Unidades\"},\"Name\":\"Ventas_Clase.Total Unidades\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"v\"}},\"Property\":\"Total Unidades\"}}}]},\"objects\":{\"labels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Ranking de Productos por Unidades'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 645,
+          "y": 425,
+          "z": 8,
+          "width": 615,
+          "height": 275,
+          "config": "{\"name\":\"donutCat\",\"layouts\":[{\"id\":0,\"position\":{\"x\":645,\"y\":425,\"z\":8,\"width\":615,\"height\":275}}],\"singleVisual\":{\"visualType\":\"donutChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Ventas_Clase.Categoría\",\"active\":true}],\"Y\":[{\"queryRef\":\"Ventas_Clase.Total Unidades\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"v\",\"Entity\":\"Ventas_Clase\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"v\"}},\"Property\":\"Categoría\"},\"Name\":\"Ventas_Clase.Categoría\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"v\"}},\"Property\":\"Total Unidades\"},\"Name\":\"Ventas_Clase.Total Unidades\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Unidades por Categoría'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    }
+  ],
+  "config": "{\"version\":\"5.55\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY18SU07\",\"version\":\"3.22\",\"type\":2}},\"activeSectionIndex\":0}"
+}

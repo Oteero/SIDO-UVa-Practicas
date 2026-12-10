@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Evaluación de Calidad · CRM Quejas Azure{% endblock %}
+{% block heading %}Evaluación de calidad (Clasificación y OCR){% endblock %}
+{% block subtitle %}Comparativa empírica sobre las 50 quejas etiquetadas manualmente y evaluación WER sobre 10 fotografías.{% endblock %}
+
+{% block content %}
+{% if informe %}
+{% set reg = informe.clasificacion.reglas %}
+{% set ia = informe.clasificacion.ia %}
+
+<section class="kpis-grid">
+  <article class="tarjeta kpi-card">
+    <p class="kpi-etiqueta">Exactitud Reglas (50 quejas)</p>
+    <p class="kpi-valor">{{ reg.accuracy_pct }} %</p>
+    <p class="kpi-sub">{{ reg.aciertos }}/{{ reg.total }} aciertos · {{ informe.clasificacion.tiempo_medio_reglas_ms }} ms/queja</p>
+  </article>
+  <article class="tarjeta kpi-card">
+    <p class="kpi-etiqueta">Exactitud Azure OpenAI</p>
+    <p class="kpi-valor">{{ ia.accuracy_pct }} %</p>
+    <p class="kpi-sub">{{ ia.aciertos }}/{{ ia.total }} aciertos · {{ informe.clasificacion.tiempo_medio_ia_ms }} ms/queja</p>
+  </article>
+  <article class="tarjeta kpi-card">
+    <p class="kpi-etiqueta">Tokens consumidos (muestra 50)</p>
+    <p class="kpi-valor">{{ informe.clasificacion.tokens_totales_muestra }}</p>
+    <p class="kpi-sub">Despliegue gpt-4.1-mini</p>
+  </article>
+  <article class="tarjeta kpi-card">
+    <p class="kpi-etiqueta">Exactitud OCR (10 fotos)</p>
+    <p class="kpi-valor">{{ informe.ocr.exactitud_global_pct }} %</p>
+    <p class="kpi-sub">{{ informe.ocr.palabras_erroneas_total }}/{{ informe.ocr.palabras_referencia_total }} palabras con error (WER {{ informe.ocr.wer_global_pct }} %)</p>
+  </article>
+</section>
+
+<section class="charts-grid">
+  <article class="tarjeta">
+    <h3>Matriz de confusión · Reglas en Python</h3>
+    <div class="tabla-wrap">
+      <table class="matriz-tabla">
+        <thead>
+          <tr>
+            <th>Real \ Pred</th>
+            {% for c in informe.etiquetas_tipos %}<th>{{ c[:7] }}</th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for real in informe.etiquetas_tipos %}
+          <tr>
+            <th>{{ real }}</th>
+            {% for pred in informe.etiquetas_tipos %}
+            <td class="{% if real == pred %}matriz-diag{% endif %}">{{ reg.matriz[real][pred] }}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="tarjeta">
+    <h3>Matriz de confusión · Azure OpenAI</h3>
+    <div class="tabla-wrap">
+      <table class="matriz-tabla">
+        <thead>
+          <tr>
+            <th>Real \ Pred</th>
+            {% for c in informe.etiquetas_tipos %}<th>{{ c[:7] }}</th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for real in informe.etiquetas_tipos %}
+          <tr>
+            <th>{{ real }}</th>
+            {% for pred in informe.etiquetas_tipos %}
+            <td class="{% if real == pred %}matriz-diag{% endif %}">{{ ia.matriz[real][pred] }}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+
+<section class="tarjeta" style="margin-bottom: 1.5rem;">
+  <h3>Evaluación OCR por condición fotográfica</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead>
+        <tr><th>Condición</th><th>Fotos</th><th>Palabras ref.</th><th>Errores palabra</th><th>WER %</th><th>Exactitud %</th></tr>
+      </thead>
+      <tbody>
+        {% for cond, d in informe.ocr.por_condicion.items() %}
+        <tr>
+          <td><code>{{ cond }}</code></td>
+          <td>{{ d.casos }}</td>
+          <td>{{ d.palabras_ref }}</td>
+          <td>{{ d.errores }}</td>
+          <td>{{ d.wer_pct }} %</td>
+          <td><strong>{{ d.exactitud_pct }} %</strong></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="tarjeta">
+  <h3>Detalle de las {{ informe.ocr.total_fotos_evaluadas }} fotografías evaluadas</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead>
+        <tr><th>Código</th><th>Idioma</th><th>Condición</th><th>Errores / Palabras</th><th>Exactitud</th><th>Texto referencia vs OCR</th></tr>
+      </thead>
+      <tbody>
+        {% for caso in informe.ocr.casos %}
+        <tr>
+          <td><code>{{ caso.codigo_externo }}</code></td>
+          <td><code>{{ caso.idioma }}</code></td>
+          <td><code>{{ caso.condicion_foto }}</code></td>
+          <td>{{ caso.palabras_erroneas }} / {{ caso.palabras_ref }}</td>
+          <td>{{ caso.exactitud_palabras_pct }} %</td>
+          <td>
+            <small class="detalle"><strong>Ref:</strong> {{ caso.texto_referencia }}</small><br>
+            <small><strong>OCR:</strong> {{ caso.texto_ocr }}</small>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

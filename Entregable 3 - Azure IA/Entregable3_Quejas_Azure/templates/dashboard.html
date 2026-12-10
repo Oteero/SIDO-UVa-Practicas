@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+{% block title %}Cuadro de Mando · CRM Quejas Azure{% endblock %}
+{% block heading %}Cuadro de mando de quejas{% endblock %}
+{% block subtitle %}Consulta en tiempo real sobre Azure SQL Database tras el procesamiento por lotes y análisis cognitivo.{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<section class="kpis-grid" aria-label="Indicadores principales">
+  <article class="tarjeta kpi-card">
+    <p class="kpi-etiqueta">Quejas procesadas</p>
+    <p class="kpi-valor">{{ panel.kpis.total }}</p>
+    <p class="kpi-sub">Almacenadas en Azure SQL</p>
+  </article>
+  <article class="tarjeta kpi-card">
+    <p class="kpi-etiqueta">Idiomas distintos</p>
+    <p class="kpi-valor">{{ panel.kpis.idiomas }}</p>
+    <p class="kpi-sub">Traducidas al español</p>
+  </article>
+  <article class="tarjeta kpi-card">
+    <p class="kpi-etiqueta">Texto / Foto (OCR)</p>
+    <p class="kpi-valor">{{ panel.kpis.texto }} / {{ panel.kpis.foto }}</p>
+    <p class="kpi-sub">Canales escritos y manuscritos</p>
+  </article>
+  <article class="tarjeta kpi-card">
+    <p class="kpi-etiqueta">% Quejas negativas</p>
+    <p class="kpi-valor">{{ panel.kpis.pct_negativas }} %</p>
+    <p class="kpi-sub">{{ panel.kpis.negativas }} valoraciones negativas</p>
+  </article>
+</section>
+
+<section class="charts-grid" aria-label="Gráficos estadísticos">
+  <article class="tarjeta">
+    <h3>Quejas por tipo</h3>
+    <div class="chart-box"><canvas id="chartTipo"></canvas></div>
+  </article>
+  <article class="tarjeta">
+    <h3>Quejas por sentimiento</h3>
+    <div class="chart-box"><canvas id="chartSentimiento"></canvas></div>
+  </article>
+  <article class="tarjeta">
+    <h3>Quejas por idioma</h3>
+    <div class="chart-box"><canvas id="chartIdioma"></canvas></div>
+  </article>
+  <article class="tarjeta">
+    <h3>Quejas por formato</h3>
+    <div class="chart-box"><canvas id="chartFormato"></canvas></div>
+  </article>
+  <article class="tarjeta chart-wide">
+    <h3>Sentimiento por tipo de queja</h3>
+    <div class="chart-box"><canvas id="chartSentimientoTipo"></canvas></div>
+  </article>
+  <article class="tarjeta chart-wide">
+    <h3>Evolución mensual</h3>
+    <div class="chart-box"><canvas id="chartMes"></canvas></div>
+  </article>
+</section>
+
+<section class="tarjeta" style="margin-bottom: 1.5rem;" aria-label="Frases clave más repetidas">
+  <h3>Frases clave más repetidas</h3>
+  {% if panel.frases_top %}
+  <div class="tags-nube">
+    {% for frase, cuenta in panel.frases_top %}
+    <span class="tag-frase">{{ frase }} <span>{{ cuenta }}</span></span>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="detalle">Todavía no hay frases clave extraídas.</p>
+  {% endif %}
+</section>
+
+<section class="tarjeta" aria-label="Listado filtrable de quejas">
+  <div class="cabecera-fila" style="margin-bottom: 1rem;">
+    <h3 style="margin: 0;">Listado de quejas ({{ quejas | length }})</h3>
+    <a class="btn-secundario" href="{{ url_for('exportar_csv', **filtros) }}">Exportar CSV</a>
+  </div>
+
+  <form method="get" action="{{ url_for('dashboard') }}" class="filtros-form">
+    <div>
+      <label for="f-tipo">Tipo</label>
+      <select id="f-tipo" name="tipo">
+        <option value="">Todos</option>
+        {% for t in opciones.tipos %}
+        <option value="{{ t.codigo }}" {% if filtros.tipo == t.codigo %}selected{% endif %}>{{ t.nombre }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="f-sent">Sentimiento</label>
+      <select id="f-sent" name="sentimiento">
+        <option value="">Todos</option>
+        {% for s in opciones.sentimientos %}
+        <option value="{{ s }}" {% if filtros.sentimiento == s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="f-idioma">Idioma</label>
+      <select id="f-idioma" name="idioma">
+        <option value="">Todos</option>
+        {% for i in opciones.idiomas %}
+        <option value="{{ i }}" {% if filtros.idioma == i %}selected{% endif %}>{{ i | upper }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="f-formato">Formato</label>
+      <select id="f-formato" name="formato">
+        <option value="">Todos</option>
+        <option value="texto" {% if filtros.formato == 'texto' %}selected{% endif %}>Texto</option>
+        <option value="foto" {% if filtros.formato == 'foto' %}selected{% endif %}>Foto (OCR)</option>
+      </select>
+    </div>
+    <div class="filtros-acciones">
+      <button type="submit" class="btn-primario">Filtrar</button>
+      <a href="{{ url_for('dashboard') }}" class="btn-secundario">Limpiar</a>
+    </div>
+  </form>
+
+  <div class="tabla-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Fecha</th>
+          <th>Formato</th>
+          <th>Idioma</th>
+          <th>Tipo</th>
+          <th>Sentimiento</th>
+          <th>Resumen en español</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for q in quejas %}
+        <tr>
+          <td><code>{{ q.codigo_externo }}</code></td>
+          <td>{{ q.fecha or '—' }}</td>
+          <td><span class="badge fmt-{{ q.formato }}">{{ 'Foto OCR' if q.formato == 'foto' else 'Texto' }}</span></td>
+          <td><code>{{ (q.idioma or '?') | upper }}</code></td>
+          <td><span class="badge tipo-chip">{{ q.tipo_nombre or '—' }}</span></td>
+          <td><span class="badge sent-{{ q.etiqueta_sentimiento or 'Neutro' }}">{{ q.etiqueta_sentimiento or '—' }}</span></td>
+          <td>{{ (q.texto_es or q.error or '—')[:110] }}{% if (q.texto_es or '') | length > 110 %}…{% endif %}</td>
+          <td><a class="btn-secundario" href="{{ url_for('detalle_queja', id_queja=q.id) }}">Ver ficha</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="detalle">No hay quejas que coincidan con los filtros seleccionados.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<script id="datos-graficos" type="application/json">{{ panel | tojson }}</script>
+<script>
+  const datos = JSON.parse(document.getElementById("datos-graficos").textContent);
+  Chart.defaults.color = "#b7c3d0";
+  Chart.defaults.borderColor = "#303946";
+
+  const paleta = ["#33ff66", "#38bdf8", "#f59e0b", "#ef4444", "#a78bfa", "#ec4899"];
+
+  function crearPie(id, obj, tipo="doughnut") {
+    const labels = Object.keys(obj);
+    const values = Object.values(obj);
+    new Chart(document.getElementById(id), {
+      type: tipo,
+      data: { labels, datasets: [{ data: values, backgroundColor: paleta, borderWidth: 1 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
+    });
+  }
+
+  function crearBarra(id, obj, color="#33ff66") {
+    new Chart(document.getElementById(id), {
+      type: "bar",
+      data: {
+        labels: Object.keys(obj),
+        datasets: [{ label: "Quejas", data: Object.values(obj), backgroundColor: color, borderRadius: 6 }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+    });
+  }
+
+  crearBarra("chartTipo", datos.por_tipo, "#38bdf8");
+  crearPie("chartSentimiento", {
+    Negativo: datos.por_sentimiento.Negativo || 0,
+    Neutro: datos.por_sentimiento.Neutro || 0,
+    Mixto: datos.por_sentimiento.Mixto || 0,
+    Positivo: datos.por_sentimiento.Positivo || 0
+  });
+  crearPie("chartIdioma", datos.por_idioma);
+  crearPie("chartFormato", datos.por_formato, "pie");
+
+  const tiposS = Object.keys(datos.sentimiento_por_tipo);
+  new Chart(document.getElementById("chartSentimientoTipo"), {
+    type: "bar",
+    data: {
+      labels: tiposS,
+      datasets: [
+        { label: "Negativo", data: tiposS.map(t => (datos.sentimiento_por_tipo[t] || {}).Negativo || 0), backgroundColor: "#ef4444" },
+        { label: "Mixto", data: tiposS.map(t => (datos.sentimiento_por_tipo[t] || {}).Mixto || 0), backgroundColor: "#f59e0b" },
+        { label: "Neutro", data: tiposS.map(t => (datos.sentimiento_por_tipo[t] || {}).Neutro || 0), backgroundColor: "#64748b" },
+        { label: "Positivo", data: tiposS.map(t => (datos.sentimiento_por_tipo[t] || {}).Positivo || 0), backgroundColor: "#33ff66" }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      scales: { x: { stacked: true }, y: { stacked: true } }
+    }
+  });
+
+  new Chart(document.getElementById("chartMes"), {
+    type: "line",
+    data: {
+      labels: Object.keys(datos.por_mes),
+      datasets: [{
+        label: "Quejas por mes",
+        data: Object.values(datos.por_mes),
+        borderColor: "#33ff66",
+        backgroundColor: "rgba(51,255,102,0.15)",
+        fill: true,
+        tension: 0.25
+      }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+  });
+</script>
+{% endblock %}

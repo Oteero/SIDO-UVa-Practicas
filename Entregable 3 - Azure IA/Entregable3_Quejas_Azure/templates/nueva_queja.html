@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Nueva queja en vivo · CRM Quejas Azure{% endblock %}
+{% block heading %}Registrar nueva queja{% endblock %}
+{% block subtitle %}Envía una queja en texto o fotografía; se analizará al instante y se guardará en Azure SQL.{% endblock %}
+
+{% block content %}
+<article class="tarjeta" style="max-width: 48rem;">
+  <form method="post" action="{{ url_for('nueva_queja') }}" enctype="multipart/form-data" style="display: grid; gap: 1rem;">
+    <div>
+      <label for="formato">Formato de entrada</label>
+      <select id="formato" name="formato" onchange="alternarFormato(this.value)">
+        <option value="texto">Texto (correo o formulario)</option>
+        <option value="foto">Fotografía (carta / nota manuscrita OCR)</option>
+      </select>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: .8rem;">
+      <div>
+        <label for="canal">Canal de entrada</label>
+        <input type="text" id="canal" name="canal" value="Web corporativa">
+      </div>
+      <div>
+        <label for="producto">Categoría / Producto</label>
+        <input type="text" id="producto" name="producto" value="general">
+      </div>
+    </div>
+
+    <div id="bloque-texto">
+      <label for="texto">Texto de la queja (en cualquier idioma)</label>
+      <textarea id="texto" name="texto" rows="4" placeholder="Ej.: My order arrived damaged and nobody answers customer support..."></textarea>
+    </div>
+
+    <div id="bloque-foto" style="display: none;">
+      <label for="imagen">Fotografía (JPEG o PNG, máx. 20 MB)</label>
+      <input type="file" id="imagen" name="imagen" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+    </div>
+
+    <div>
+      <button type="submit" class="btn-primario">Analizar y guardar en Azure SQL</button>
+      <a href="{{ url_for('dashboard') }}" class="btn-secundario">Cancelar</a>
+    </div>
+  </form>
+</article>
+
+<script>
+  function alternarFormato(valor) {
+    document.getElementById("bloque-texto").style.display = valor === "texto" ? "block" : "none";
+    document.getElementById("bloque-foto").style.display = valor === "foto" ? "block" : "none";
+  }
+</script>
+{% endblock %}

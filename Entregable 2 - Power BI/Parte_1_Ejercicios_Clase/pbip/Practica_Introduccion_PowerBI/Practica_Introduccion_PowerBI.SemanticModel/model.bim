@@ -1,0 +1,130 @@
+{
+  "compatibilityLevel": 1550,
+  "model": {
+    "culture": "es-ES",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Ventas_Clase",
+        "columns": [
+          {
+            "name": "Fecha",
+            "dataType": "dateTime",
+            "sourceColumn": "Fecha",
+            "formatString": "Short Date"
+          },
+          {
+            "name": "Código de Producto",
+            "dataType": "string",
+            "sourceColumn": "Código de Producto",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Producto",
+            "dataType": "string",
+            "sourceColumn": "Producto",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Categoría",
+            "dataType": "string",
+            "sourceColumn": "Categoría",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Cantidad de unidades",
+            "dataType": "int64",
+            "sourceColumn": "Cantidad de unidades",
+            "formatString": "#,0",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Precio unitario",
+            "dataType": "double",
+            "sourceColumn": "Precio unitario",
+            "formatString": "#,0.00 \"€\"",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "Monto total",
+            "dataType": "double",
+            "sourceColumn": "Monto total",
+            "formatString": "#,0.00 \"€\"",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Mes_Num",
+            "dataType": "int64",
+            "sourceColumn": "Mes_Num",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Mes_Nombre",
+            "dataType": "string",
+            "sourceColumn": "Mes_Nombre",
+            "sortByColumn": "Mes_Num",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Anio_Mes",
+            "dataType": "string",
+            "sourceColumn": "Anio_Mes",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Unidades",
+            "expression": "SUM('Ventas_Clase'[Cantidad de unidades])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Facturación Total (€)",
+            "expression": "SUM('Ventas_Clase'[Monto total])",
+            "formatString": "#,0 \"€\""
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Ventas_Clase",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    RutaArchivo = \"C:\\Users\\0teero\\OneDrive - UVa\\Documentos\\Uni\\4º Cuarto\\1º Cuatri\\SIDO\\Archivos del campus\\Tema 2 - Aplicación Práctica de la Inteligencia de Negocio\\Practica_IntroduccionBI\\Practica_Introduccion_PowerBI.csv\",",
+                "    Origen = Csv.Document(File.Contents(RutaArchivo), [Delimiter=\",\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    CabecerasPromovidas = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),",
+                "    Tipos = Table.TransformColumnTypes(",
+                "        CabecerasPromovidas,",
+                "        {",
+                "            {\"Fecha\", type date},",
+                "            {\"Código de Producto\", type text},",
+                "            {\"Producto\", type text},",
+                "            {\"Categoría\", type text},",
+                "            {\"Cantidad de unidades\", Int64.Type},",
+                "            {\"Precio unitario\", type number},",
+                "            {\"Monto total\", type number}",
+                "        },",
+                "        \"es-ES\"",
+                "    ),",
+                "    ConMesNum = Table.AddColumn(Tipos, \"Mes_Num\", each Date.Month([Fecha]), Int64.Type),",
+                "    ConMesNombre = Table.AddColumn(ConMesNum, \"Mes_Nombre\", each",
+                "        let m = [Mes_Num] in",
+                "        if m = 1 then \"Enero\" else if m = 2 then \"Febrero\" else if m = 3 then \"Marzo\"",
+                "        else if m = 4 then \"Abril\" else if m = 5 then \"Mayo\" else if m = 6 then \"Junio\"",
+                "        else if m = 7 then \"Julio\" else if m = 8 then \"Agosto\" else if m = 9 then \"Septiembre\"",
+                "        else if m = 10 then \"Octubre\" else if m = 11 then \"Noviembre\" else \"Diciembre\",",
+                "        type text",
+                "    ),",
+                "    ConAnioMes = Table.AddColumn(ConMesNombre, \"Anio_Mes\", each Date.ToText([Fecha], \"yyyy-MM\"), type text)",
+                "in",
+                "    ConAnioMes"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

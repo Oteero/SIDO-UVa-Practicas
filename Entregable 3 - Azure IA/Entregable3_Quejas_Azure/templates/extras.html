@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Extras e Integraciones Azure · CRM Quejas{% endblock %}
+{% block heading %}Extras e Integraciones Azure{% endblock %}
+{% block subtitle %}Identidad Administrada (Entra ID), Azure Function por lotes, ingesta automática de correo y vista SQL para Power BI.{% endblock %}
+
+{% block content %}
+<section class="kpis-grid" aria-label="Resumen de extensiones">
+  <article class="tarjeta kpi-card">
+    <p class="kpi-etiqueta">Identidad Administrada</p>
+    <p class="kpi-valor">{{ mi_activos }} / {{ estados_auth|length }}</p>
+    <p class="kpi-sub">Servicios operando sin claves con Entra ID RBAC</p>
+  </article>
+  <article class="tarjeta kpi-card">
+    <p class="kpi-etiqueta">Azure Function (Lotes)</p>
+    <p class="kpi-valor">{{ "Activa" if function_configurada else "Local" }}</p>
+    <p class="kpi-sub">Timer <code>0 */30 * * * *</code> + HTTP trigger</p>
+  </article>
+  <article class="tarjeta kpi-card">
+    <p class="kpi-etiqueta">Buzón / Muestras .eml</p>
+    <p class="kpi-valor">{{ total_eml }}</p>
+    <p class="kpi-sub">Correos RFC-5322 + webhook <code>/api/webhook-correo</code></p>
+  </article>
+  <article class="tarjeta kpi-card">
+    <p class="kpi-etiqueta">Vista SQL Power BI</p>
+    <p class="kpi-valor">{{ total_vista_pbi }}</p>
+    <p class="kpi-sub">Filas en vivo en <code>dbo.vw_quejas_powerbi</code></p>
+  </article>
+</section>
+
+<section class="extras-grid">
+  <article class="tarjeta">
+    <h3>1. Identidad Administrada (Entra ID / RBAC)</h3>
+    <p class="detalle">
+      La aplicación obtiene credenciales temporales mediante <code>DefaultAzureCredential</code> usando la identidad asignada del sistema, evitando almacenar claves de API o cadenas de conexión en App Settings para los recursos compatibles.
+    </p>
+    <div class="tabla-wrap">
+      <table>
+        <thead>
+          <tr><th>Servicio</th><th>Autenticación activa</th><th>Detalle</th></tr>
+        </thead>
+        <tbody>
+          {% for s in estados_auth %}
+          <tr>
+            <td><strong>{{ s.servicio }}</strong></td>
+            <td><span class="badge {{ s.clase }}">{{ s.modo }}</span></td>
+            <td class="detalle">{{ s.detalle }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="tarjeta">
+    <h3>2. Azure Function por lotes (<code>func-crm-uva-sog26</code>)</h3>
+    <p class="detalle">
+      Función serverless en Python v2 (Plan Consumption Linux, 0 USD base) que ejecuta <code>procesar.procesar_lote()</code> cada 30 minutos o bajo demanda vía HTTP protegido con Function Key.
+    </p>
+    <form method="post" action="{{ url_for('probar_function') }}" style="margin: .9rem 0;">
+      <button type="submit" class="btn-primario">Comprobar Azure Function ahora</button>
+    </form>
+    {% if resultado_function %}
+      <p class="detalle"><strong>Respuesta en vivo ({{ resultado_function.estado_http }}):</strong></p>
+      <pre class="codigo-bloque">{{ resultado_function.cuerpo }}</pre>
+    {% else %}
+      <pre class="codigo-bloque">@app.timer_trigger(schedule="0 */30 * * * *", ...)
+@app.route(route="procesar-lote", auth_level=AuthLevel.FUNCTION)</pre>
+    {% endif %}
+  </article>
+
+  <article class="tarjeta">
+    <h3>3. Ingesta automática de correo electrónico</h3>
+    <p class="detalle">
+      Doble vía de entrada automática: <code>importar_correos.py</code> (IMAP SSL o archivos <code>.eml</code> con adjuntos de imagen) y endpoint <code>POST /api/webhook-correo</code> para Azure Logic Apps / Power Automate, protegido con token e idempotente por <code>Message-ID</code>.
+    </p>
+    <pre class="codigo-bloque">POST /api/webhook-correo
+Header: X-Webhook-Token: &lt;CORREO_WEBHOOK_TOKEN&gt;
+JSON: { "message_id", "asunto", "cuerpo", "adjunto_base64" }</pre>
+    <p class="detalle">Muestras RFC-5322 listas en <code>datos/correos_eml/</code>: <strong>{{ total_eml }}</strong> correos (texto EN + foto OCR ES).</p>
+  </article>
+
+  <article class="tarjeta">
+    <h3>4. Cuadro de mando Power BI sobre Azure SQL</h3>
+    <p class="detalle">
+      La vista analítica consolidada <code>dbo.vw_quejas_powerbi</code> expone {{ total_vista_pbi }} filas y 30 columnas (KPIs, sentimiento, frases/categoría, latencias Reglas vs. IA y aciertos sobre evaluación) listas para Power BI Desktop.
+    </p>
+    <pre class="codigo-bloque">Servidor: {{ sql_server or 'sql-sido-bec-sog26.database.windows.net' }}
+Base de datos: {{ sql_database or 'sqldb-quejas-uva' }}
+Vista T-SQL: dbo.vw_quejas_powerbi
+Kit local: powerbi/consulta_azure_sql.m · medidas_dax.txt · tema_uva_e3.json</pre>
+  </article>
+</section>
+{% endblock %}

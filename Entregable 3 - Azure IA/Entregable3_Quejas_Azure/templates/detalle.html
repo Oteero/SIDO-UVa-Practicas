@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Ficha {{ queja.codigo_externo if queja else '' }} · CRM Quejas Azure{% endblock %}
+{% block heading %}Ficha de queja{% endblock %}
+{% block subtitle %}Detalle completo del original, OCR (si procede), traducción al español, análisis de sentimiento y clasificación.{% endblock %}
+
+{% block content %}
+{% if queja %}
+<p style="margin-bottom: 1rem;">
+  <a href="{{ url_for('dashboard') }}" class="btn-secundario">&larr; Volver al cuadro de mando</a>
+</p>
+
+<section class="detalle-grid">
+  <article class="tarjeta">
+    <h3>1. Entrada original ({{ 'Fotografía + OCR' if queja.formato == 'foto' else 'Texto directo' }})</h3>
+    <p class="detalle">
+      <strong>Código:</strong> <code>{{ queja.codigo_externo }}</code> ·
+      <strong>Fecha:</strong> {{ queja.fecha or '—' }}<br>
+      <strong>Canal:</strong> {{ queja.canal or '—' }} ·
+      <strong>Producto:</strong> {{ queja.producto or '—' }}
+      {% if queja.condicion_foto %}
+      <br><strong>Condición de la foto:</strong> <code>{{ queja.condicion_foto }}</code>
+      {% endif %}
+    </p>
+    {% if queja.formato == 'foto' and queja.url_blob %}
+      <p><img class="foto-nota" src="{{ url_for('ver_foto', nombre_blob=queja.url_blob) }}" alt="Fotografía de la queja {{ queja.codigo_externo }}"></p>
+      <h4>Texto extraído mediante AI Vision (OCR)</h4>
+      <p>{{ queja.texto_extraido or 'Sin texto extraído.' }}</p>
+    {% else %}
+      <h4>Texto original</h4>
+      <p>{{ queja.texto_original or '—' }}</p>
+    {% endif %}
+  </article>
+
+  <article class="tarjeta">
+    <h3>2. Traducción y Análisis cognitivo</h3>
+    <p class="detalle">
+      <strong>Idioma detectado:</strong> <code>{{ (queja.idioma or '?') | upper }}</code>
+      {% if queja.confianza_idioma is not none %} (confianza {{ '%.2f' | format(queja.confianza_idioma) }}){% endif %}
+    </p>
+    <h4>Texto traducido al español (Translator)</h4>
+    <p>{{ queja.texto_es or '—' }}</p>
+
+    <h4>Sentimiento (Azure AI Language)</h4>
+    <p><span class="badge sent-{{ queja.etiqueta_sentimiento or 'Neutro' }}">{{ queja.etiqueta_sentimiento or '—' }}</span></p>
+    {% for nombre_s, val_s in [('Positivo', queja.score_positivo), ('Neutro', queja.score_neutro), ('Negativo', queja.score_negativo)] %}
+    {% if val_s is not none %}
+    <div class="barra-score">
+      <div style="display:flex;justify-content:space-between;font-size:.86rem;">
+        <span>{{ nombre_s }}</span><span>{{ (val_s * 100) | round(1) }} %</span>
+      </div>
+      <div class="barra-fondo"><div class="barra-relleno" style="width: {{ (val_s * 100) | round(1) }}%"></div></div>
+    </div>
+    {% endif %}
+    {% endfor %}
+
+    <h4>Frases clave</h4>
+    {% if queja.frases_lista %}
+    <div class="tags-nube">
+      {% for f in queja.frases_lista %}
+      <span class="tag-frase">{{ f }}</span>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="detalle">Sin frases clave detectadas.</p>
+    {% endif %}
+  </article>
+
+  <article class="tarjeta" style="grid-column: 1 / -1;">
+    <h3>3. Clasificación del catálogo (Reglas vs Azure OpenAI)</h3>
+    <div class="kpis-grid" style="margin-bottom: 0;">
+      <div>
+        <p class="kpi-etiqueta">Clasificador por reglas (obligatorio)</p>
+        <p><span class="badge tipo-chip">{{ queja.tipo_nombre or '—' }}</span></p>
+        {% if queja.tiempo_reglas_ms is not none %}
+        <p class="detalle">Tiempo: {{ queja.tiempo_reglas_ms }} ms · Coste: 0,00 €</p>
+        {% endif %}
+      </div>
+      <div>
+        <p class="kpi-etiqueta">Azure OpenAI gpt-4.1-mini (comparativa)</p>
+        <p><span class="badge tipo-chip">{{ queja.tipo_ia_nombre or 'No aplicado' }}</span></p>
+        {% if queja.tiempo_ia_ms is not none %}
+        <p class="detalle">Tiempo: {{ queja.tiempo_ia_ms }} ms · Tokens: {{ queja.tokens_ia or 0 }}</p>
+        {% endif %}
+      </div>
+      {% if queja.tipo_correcto %}
+      <div>
+        <p class="kpi-etiqueta">Etiqueta manual (conjunto evaluación)</p>
+        <p><span class="badge sent-Positivo">{{ queja.tipo_correcto }}</span></p>
+      </div>
+      {% endif %}
+    </div>
+    {% if queja.error %}
+    <p class="alerta" style="margin-top: 1rem;">Incidencia registrada: {{ queja.error }}</p>
+    {% endif %}
+  </article>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,11 @@
+azure-functions
+python-dotenv==1.2.4
+Pillow==13.0.0
+azure-core==1.41.0
+azure-identity==1.27.1
+azure-storage-blob==12.31.1
+azure-ai-vision-imageanalysis==1.0.0
+azure-ai-translation-text==2.0.0
+azure-ai-textanalytics==5.4.0
+openai==3.57.0
+pymssql==2.4.7

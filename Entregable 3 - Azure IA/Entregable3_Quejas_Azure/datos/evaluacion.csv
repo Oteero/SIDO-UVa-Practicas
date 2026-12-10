@@ -1,0 +1,51 @@
+codigo_externo,formato,idioma_origen,condicion_foto,tipo_correcto,texto_correcto,texto_es_ref
+OLIST-001,foto,pt,limpia,facturacion,"Mandaram apenas a nota fiscal do produto sem a mercadoria, por isso não recomendo","Solo enviaron la factura del producto sin la mercancía, así que no lo recomiendo"
+OLIST-002,foto,pt,cuadriculada,facturacion,horrivel demoraram um mes e não enviaram o produto ai cancelei e não me devolveram o dinheiro ate hoje,"Horrible, tardó un mes y no enviaron el producto, así que cancelé y todavía no me han devuelto el dinero a día de hoy."
+OLIST-003,foto,pt,arrugada_sombra,atencion_recibida,"Estou muito insatisfeita pois solicitei o cancelamento no dia seguinte à compra e de acordo com a lannister, após 48h eu teria o retorno da solicitação. Até hoje nenhuma posição.","Estoy muy insatisfecho porque solicité la cancelación al día siguiente de la compra y, según Lannister, después de 48 horas recibiría una respuesta a la petición. Hasta hoy, ninguna respuesta."
+OLIST-004,foto,pt,luz_baja,entrega,Demora de 30 dias para entrega é qdo e solicitado informação sobre o pedido só recebei emails automáticos das lojas lannister pedindo prazo e mais prazos para resolver a questão. Foi a pior experiênc,Un retraso de entrega de 30 días fue cuando me pidieron información sobre el pedido; solo recibí correos automáticos de las tiendas Lannister pidiendo plazos y más plazos para resolver el problema. Fue la peor experiencia
+OLIST-005,foto,pt,cursiva_dificil,atencion_recibida,"Até o presente momento não recebi o produto. Mais de 60 dias e nada do produto. Já entrei em contato por duas vezes com a baratheon, e não obtive nenhuma explicação. Quero uma solução para o problema.",Hasta ahora no he recibido el producto. Más de 60 días y nada del producto. He contactado con Baratheon dos veces y no he recibido ninguna explicación. Quiero una solución al problema.
+OLIST-051,foto,en,desenfoque,producto_defectuoso,"I bought and paid for the Lorenzetti Duo Shower 7500W 220V product, and I received the Lorenzetti Advanced Turbo Multitemperature 7500w 220v Shower, which costs almost half the price.","Compré y pagué el producto Lorenzetti Duo Shower 7500W 220V, y recibí el Lorenzetti Advanced Turbo Multitemperature 7500W 220v Shower, que cuesta casi la mitad del precio."
+OLIST-052,foto,en,limpia,problema_tecnico,"It is not a product that arrives and is installable. Without a manual, you need to contact the manufacturer. An expensive product that requires a Windows platform for installation and configuration.","No es un producto que llegue y sea instalable. Sin un manual, necesitas contactar con el fabricante. Un producto caro que requiere una plataforma Windows para su instalación y configuración."
+OLIST-053,foto,en,cuadriculada,entrega,I bought 4 radios and only received 3. I'm waiting for the rest.,Compré 4 radios y solo recibí 3. Estoy esperando el resto.
+OLIST-054,foto,en,arrugada_sombra,entrega,It takes a long time to deliver the product. I have already bought other things on the site and everything has started buying more this time more than a month.,"Llevar mucho tiempo entregar el producto. Ya he comprado otras cosas en la web y todo ha empezado a comprar más, esta vez más de un mes."
+OLIST-055,foto,en,luz_baja,problema_tecnico,"Beautiful, practical, but the grill lid is heavier than the body and since the latch for the lid doesn't work with the weight it bounces, the grill handles came crumpled and are also weak","Precioso, práctico, pero la tapa de la parrilla es más pesada que la carrocería y, como el pestillo de la tapa no funciona con el peso que rebota, las asas de la parrilla llegaron arrugadas y además son débiles"
+OLIST-006,texto,pt,,entrega,,"La entrega llegó con 3 días de retraso, como era de esperar. No lo recomendaría porque el pedido se hizo el 21/12/2017 y solo lo recibí el 20/01/2018, es decir, 30 días. Creo que la espera fue muy larga."
+OLIST-007,texto,pt,,producto_defectuoso,,"Alfombra infantil doble en forma de margarita para dormitorio Contenido del paquete: 01 Doble margarita 1,30m x 1,18m En la web se indicaba la talla de arriba y la que recibió es 0,77x0,60cm, súper pequeña, no me gustó"
+OLIST-008,texto,pt,,producto_defectuoso,,El producto no es lo que pensaba. Parece una imitación muy barata.
+OLIST-009,texto,pt,,entrega,,¡Hice la compra y no la entregué! Cancelo y espero que me revengan.
+OLIST-010,texto,pt,,producto_defectuoso,,"El color de los cierres y el color de la barra son lilas oscuros, el que venía era rosa, no me gustó. Prefiero no comentar nada sobre la tienda Errar eh humano"
+OLIST-011,texto,pt,,producto_defectuoso,,"He sido cliente de Lannister durante mucho tiempo, como demuestran los pedidos, ahora recibo mi pedido con artículos perdidos. Compré 6 artículos y solo llegaron 5, como si se enviara desaparecido. Quiero una solución rápida e inmediata."
+OLIST-012,texto,pt,,entrega,,El producto no fue entregado. Necesito ayuda para resolver este problema.
+OLIST-013,texto,pt,,entrega,,La fecha límite finalizó el 10/11/2018 y hasta la fecha no se ha presentado.
+OLIST-014,texto,pt,,entrega,,"Faltaba el artículo 1, lo que significa que no recibí ambas faldas. Quiero la otra."
+OLIST-015,texto,pt,,producto_defectuoso,,"Compré la base Dermacol color 207, y a juzgar por el color que aparece en las fotos se ve un beige claro pero el color que llegó es diferente. O bien la web muestra los colores equivocados, o es un defecto de fábrica."
+OLIST-058,texto,en,,producto_defectuoso,,"En cuanto a la entrega, está bien. Pero no me gustó el perfume, muy débil. La fragancia es muy diferente a las opiniones que leí en internet."
+OLIST-059,texto,en,,facturacion,,He pagado por dos productos... Solo entregaron uno. Voy a apelar ante los tribunales.
+OLIST-060,texto,en,,facturacion,,Pedí 2 y solo me enviaron 1. Y no pude recuperar el dinero.
+OLIST-061,texto,en,,producto_defectuoso,,"Compré el kit de Champú, Aceite, Bálsamo y Peite para Barba. ¡Sin embargo, echaba de menos el peine!"
+OLIST-062,texto,en,,producto_defectuoso,,EL PRODUCTO LLEGÓ TODO ABOLLADO. TAN ABOLLADO QUE ARRUGÓ EL ADHESIVO Y HIZO IMPOSIBLE USAR EL PRODUCTO. TERRIBLE.
+OLIST-063,texto,en,,entrega,,¿Cómo puedo recomendarlo a alguien si el producto aún no ha llegado?
+OLIST-064,texto,en,,producto_defectuoso,,"No me gustó la calidad del producto; por el precio, debería haber sido de mejor calidad. Lannister Stores lo entregó antes de lo previsto."
+OLIST-065,texto,en,,facturacion,,Pagué y no recibí el producto y no sé cómo recuperar la cantidad.
+OLIST-066,texto,en,,producto_defectuoso,,"Las marcas arañadas en los laterales y terminales de la batería estaban corroídas por el ácido, pareciendo desgastadas y desgastadas."
+OLIST-067,texto,en,,entrega,,Compré 2 unidades pero solo llegó una en el paquete. Espero una respuesta.
+OLIST-102,texto,fr,,atencion_recibida,,"Queridos todos, necesito que el proveedor contacte con la oficina de correos porque el producto paró en la oficina de correos."
+OLIST-103,texto,fr,,atencion_recibida,,Pedí un producto y llegó otro. Ya he contactado con vuestra central y estoy esperando el código para reenviarlo al correo electrónico
+OLIST-104,texto,fr,,entrega,,¡Espero que esta oferta se haya cancelado porque no he recibido nada!
+OLIST-105,texto,fr,,producto_defectuoso,,"Recibí el protector de móvil más grande que la pantalla, aún no he recibido la funda protectora"
+OLIST-106,texto,fr,,atencion_recibida,,Quiero expresar mi gran insatisfacción con la tienda y el vendedor del producto. Compré el producto hace más de un mes y no lo he recibido; él aun así se puso en contacto conmigo y no respondió.
+OLIST-107,texto,fr,,producto_defectuoso,,El material del producto es de menor calidad de lo esperado.
+OLIST-108,texto,fr,,atencion_recibida,,El producto que recibí no era el mismo que el anunciado. Ya he enviado un correo electrónico y presentado una queja en el sitio. ¡Estoy esperando una respuesta!
+OLIST-109,texto,fr,,problema_tecnico,,"Mirando la app, en el menú de ""mis pedidos"" dice que el producto no está disponible, pero la web tiene el producto a la venta; ¡No lo entiendo!"
+OLIST-110,texto,fr,,atencion_recibida,,"El producto que solicité no ha sido entregado. Contacté con los Lannister y estoy esperando una respuesta para cambiar por el producto correcto, pero aún no he recibido respuesta de los Lannister y ya está disponible"
+OLIST-111,texto,fr,,atencion_recibida,,"Faltaba un pedido durante la entrega y cuando pides cancelar un producto, no te ayudan"
+OLIST-133,texto,es,,producto_defectuoso,,"Mi pedido llegó incompleto. El sobre que recibí por correo solo tenía una calculadora, pero el recibo decía que había dos unidades."
+OLIST-134,texto,es,,producto_defectuoso,,"Una vez más, el artículo faltante: Kit de lluvia de orquídeas de flor artificial 10 unidades vendidas y entregadas por Targaryen Qty1"
+OLIST-135,texto,es,,producto_defectuoso,,No quedé satisfecho con la calidad del producto; la olla perde mucho vapor y agua durante la cocción.
+OLIST-136,texto,es,,facturacion,,"Primero, mi compra estaba vinculada a otra y no pude conseguir uno de los productos (móvil). Así que pagaré por un producto que no me sirve de nada, ya que no pude cancelar la compra."
+OLIST-137,texto,es,,entrega,,"Buenas tardes, solo me faltaba un reloj, el de perla que no me entregaron, me gustaría saber cuándo entregarán el otro."
+OLIST-138,texto,es,,entrega,,"Hasta ahora, solo se ha recibido la base de confort del bebé."
+OLIST-139,texto,es,,producto_defectuoso,,"El producto está bien, pero la foto es diferente, la cremallera del producto es blanca y blanca de verdad y quedó horrible, bolso de rosa con cremallera blanca."
+OLIST-140,texto,es,,entrega,,"Siempre compraba en Lannister, pero esta vez su socio no entregó el producto, dijo que era una zona de riesgo, lo dejó por correo cuando llegó el aviso el viernes por la tarde que no había tiempo para recogerlo"
+OLIST-141,texto,es,,otros,,"La única condición es enviar el pedido por separado, comprar 3 productos en la misma tienda y que cada uno se envíe el mismo día, siendo uno de ellos dos artículos aún bien separados"
+OLIST-142,texto,es,,atencion_recibida,,Compré dos almohadas y solo recibí una. No puedo hablar del canal de atención al cliente.

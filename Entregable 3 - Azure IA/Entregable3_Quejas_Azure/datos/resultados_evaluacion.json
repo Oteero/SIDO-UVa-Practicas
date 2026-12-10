@@ -1,0 +1,288 @@
+{
+  "etiquetas_tipos": [
+    "entrega",
+    "producto_defectuoso",
+    "facturacion",
+    "atencion_recibida",
+    "problema_tecnico",
+    "otros"
+  ],
+  "clasificacion": {
+    "reglas": {
+      "total": 50,
+      "aciertos": 38,
+      "accuracy_pct": 76.0,
+      "matriz": {
+        "entrega": {
+          "entrega": 10,
+          "producto_defectuoso": 1,
+          "facturacion": 0,
+          "atencion_recibida": 0,
+          "problema_tecnico": 1,
+          "otros": 2
+        },
+        "producto_defectuoso": {
+          "entrega": 2,
+          "producto_defectuoso": 12,
+          "facturacion": 2,
+          "atencion_recibida": 0,
+          "problema_tecnico": 1,
+          "otros": 0
+        },
+        "facturacion": {
+          "entrega": 1,
+          "producto_defectuoso": 0,
+          "facturacion": 5,
+          "atencion_recibida": 0,
+          "problema_tecnico": 0,
+          "otros": 0
+        },
+        "atencion_recibida": {
+          "entrega": 2,
+          "producto_defectuoso": 0,
+          "facturacion": 0,
+          "atencion_recibida": 7,
+          "problema_tecnico": 0,
+          "otros": 0
+        },
+        "problema_tecnico": {
+          "entrega": 0,
+          "producto_defectuoso": 0,
+          "facturacion": 0,
+          "atencion_recibida": 0,
+          "problema_tecnico": 3,
+          "otros": 0
+        },
+        "otros": {
+          "entrega": 0,
+          "producto_defectuoso": 0,
+          "facturacion": 0,
+          "atencion_recibida": 0,
+          "problema_tecnico": 0,
+          "otros": 1
+        }
+      }
+    },
+    "ia": {
+      "total": 50,
+      "aciertos": 27,
+      "accuracy_pct": 54.0,
+      "matriz": {
+        "entrega": {
+          "entrega": 14,
+          "producto_defectuoso": 0,
+          "facturacion": 0,
+          "atencion_recibida": 0,
+          "problema_tecnico": 0,
+          "otros": 0
+        },
+        "producto_defectuoso": {
+          "entrega": 5,
+          "producto_defectuoso": 12,
+          "facturacion": 0,
+          "atencion_recibida": 0,
+          "problema_tecnico": 0,
+          "otros": 0
+        },
+        "facturacion": {
+          "entrega": 6,
+          "producto_defectuoso": 0,
+          "facturacion": 0,
+          "atencion_recibida": 0,
+          "problema_tecnico": 0,
+          "otros": 0
+        },
+        "atencion_recibida": {
+          "entrega": 7,
+          "producto_defectuoso": 1,
+          "facturacion": 1,
+          "atencion_recibida": 0,
+          "problema_tecnico": 0,
+          "otros": 0
+        },
+        "problema_tecnico": {
+          "entrega": 0,
+          "producto_defectuoso": 2,
+          "facturacion": 0,
+          "atencion_recibida": 0,
+          "problema_tecnico": 1,
+          "otros": 0
+        },
+        "otros": {
+          "entrega": 1,
+          "producto_defectuoso": 0,
+          "facturacion": 0,
+          "atencion_recibida": 0,
+          "problema_tecnico": 0,
+          "otros": 0
+        }
+      }
+    },
+    "tiempo_medio_reglas_ms": 0.07,
+    "tiempo_medio_ia_ms": 1630.27,
+    "tokens_totales_muestra": 4963
+  },
+  "ocr": {
+    "total_fotos_evaluadas": 10,
+    "palabras_referencia_total": 273,
+    "palabras_erroneas_total": 1,
+    "wer_global_pct": 0.37,
+    "exactitud_global_pct": 99.63,
+    "por_condicion": {
+      "limpia": {
+        "casos": 2,
+        "palabras_ref": 45,
+        "errores": 0,
+        "wer_pct": 0.0,
+        "exactitud_pct": 100.0
+      },
+      "cuadriculada": {
+        "casos": 2,
+        "palabras_ref": 33,
+        "errores": 0,
+        "wer_pct": 0.0,
+        "exactitud_pct": 100.0
+      },
+      "arrugada_sombra": {
+        "casos": 2,
+        "palabras_ref": 60,
+        "errores": 0,
+        "wer_pct": 0.0,
+        "exactitud_pct": 100.0
+      },
+      "luz_baja": {
+        "casos": 2,
+        "palabras_ref": 69,
+        "errores": 1,
+        "wer_pct": 1.45,
+        "exactitud_pct": 98.55
+      },
+      "cursiva_dificil": {
+        "casos": 1,
+        "palabras_ref": 37,
+        "errores": 0,
+        "wer_pct": 0.0,
+        "exactitud_pct": 100.0
+      },
+      "desenfoque": {
+        "casos": 1,
+        "palabras_ref": 29,
+        "errores": 0,
+        "wer_pct": 0.0,
+        "exactitud_pct": 100.0
+      }
+    },
+    "casos": [
+      {
+        "codigo_externo": "OLIST-001",
+        "idioma": "pt",
+        "condicion_foto": "limpia",
+        "palabras_ref": 14,
+        "palabras_erroneas": 0,
+        "wer_pct": 0.0,
+        "exactitud_palabras_pct": 100.0,
+        "texto_referencia": "Mandaram apenas a nota fiscal do produto sem a mercadoria, por isso não recomendo",
+        "texto_ocr": "Mandaram apenas a nota fiscal do produto sem a mercadoria, por\nisso não recomendo"
+      },
+      {
+        "codigo_externo": "OLIST-002",
+        "idioma": "pt",
+        "condicion_foto": "cuadriculada",
+        "palabras_ref": 19,
+        "palabras_erroneas": 0,
+        "wer_pct": 0.0,
+        "exactitud_palabras_pct": 100.0,
+        "texto_referencia": "horrivel demoraram um mes e não enviaram o produto ai cancelei e não me devolveram o dinheiro ate hoje",
+        "texto_ocr": "horrivel demoraram um mes e não enviaram o produto ai\ncancelei e não me devolveram o dinheiro ate hoje"
+      },
+      {
+        "codigo_externo": "OLIST-003",
+        "idioma": "pt",
+        "condicion_foto": "arrugada_sombra",
+        "palabras_ref": 30,
+        "palabras_erroneas": 0,
+        "wer_pct": 0.0,
+        "exactitud_palabras_pct": 100.0,
+        "texto_referencia": "Estou muito insatisfeita pois solicitei o cancelamento no dia seguinte à compra e de acordo com a lannister, após 48h eu teria o retorno da solicitação. Até hoje nenhuma posição.",
+        "texto_ocr": "Estou muito insatisfeita pois solicitei o cancelamento no dia seguinte à\ncompra e de acordo com a lannister, após 48h eu teria o retorno da\nsolicitação. Até hoje nenhuma posição."
+      },
+      {
+        "codigo_externo": "OLIST-004",
+        "idioma": "pt",
+        "condicion_foto": "luz_baja",
+        "palabras_ref": 34,
+        "palabras_erroneas": 1,
+        "wer_pct": 2.94,
+        "exactitud_palabras_pct": 97.06,
+        "texto_referencia": "Demora de 30 dias para entrega é qdo e solicitado informação sobre o pedido só recebei emails automáticos das lojas lannister pedindo prazo e mais prazos para resolver a questão. Foi a pior experiênc",
+        "texto_ocr": "Demora de 30 dias para entrega é ado e solicitado informação sobre o\npedido só recebei emails automáticos das lojas lannister pedindo prazo e\nmais prazos para resolver a questão. Foi a pior experiênc"
+      },
+      {
+        "codigo_externo": "OLIST-005",
+        "idioma": "pt",
+        "condicion_foto": "cursiva_dificil",
+        "palabras_ref": 37,
+        "palabras_erroneas": 0,
+        "wer_pct": 0.0,
+        "exactitud_palabras_pct": 100.0,
+        "texto_referencia": "Até o presente momento não recebi o produto. Mais de 60 dias e nada do produto. Já entrei em contato por duas vezes com a baratheon, e não obtive nenhuma explicação. Quero uma solução para o problema.",
+        "texto_ocr": "Até o presente momento não recebi o produto. Mais de 60 dias e nada do produto. Já entrei\nem contato por duas vezes com a baratheon, e não obtive nenhuma explicação. Quero uma\nsolução para o problema."
+      },
+      {
+        "codigo_externo": "OLIST-051",
+        "idioma": "en",
+        "condicion_foto": "desenfoque",
+        "palabras_ref": 29,
+        "palabras_erroneas": 0,
+        "wer_pct": 0.0,
+        "exactitud_palabras_pct": 100.0,
+        "texto_referencia": "I bought and paid for the Lorenzetti Duo Shower 7500W 220V product, and I received the Lorenzetti Advanced Turbo Multitemperature 7500w 220v Shower, which costs almost half the price.",
+        "texto_ocr": "I bought and paid for the Lorenzetti Duo Shower 7500W\n220V product, and I received the Lorenzetti Advanced\nTurbo Multitemperature 7500w 220v Shower, which costs\nalmost half the price."
+      },
+      {
+        "codigo_externo": "OLIST-052",
+        "idioma": "en",
+        "condicion_foto": "limpia",
+        "palabras_ref": 31,
+        "palabras_erroneas": 0,
+        "wer_pct": 0.0,
+        "exactitud_palabras_pct": 100.0,
+        "texto_referencia": "It is not a product that arrives and is installable. Without a manual, you need to contact the manufacturer. An expensive product that requires a Windows platform for installation and configuration.",
+        "texto_ocr": "It is not a product that arrives and is installable . without a\nmanual , you need to contact the manufacturer . An expensive\nproduct that requires a windows platform for installation and\nconfiguration ."
+      },
+      {
+        "codigo_externo": "OLIST-053",
+        "idioma": "en",
+        "condicion_foto": "cuadriculada",
+        "palabras_ref": 14,
+        "palabras_erroneas": 0,
+        "wer_pct": 0.0,
+        "exactitud_palabras_pct": 100.0,
+        "texto_referencia": "I bought 4 radios and only received 3. I'm waiting for the rest.",
+        "texto_ocr": "I bought 4 radios and only received 3. I'm waiting for the\nrest."
+      },
+      {
+        "codigo_externo": "OLIST-054",
+        "idioma": "en",
+        "condicion_foto": "arrugada_sombra",
+        "palabras_ref": 30,
+        "palabras_erroneas": 0,
+        "wer_pct": 0.0,
+        "exactitud_palabras_pct": 100.0,
+        "texto_referencia": "It takes a long time to deliver the product. I have already bought other things on the site and everything has started buying more this time more than a month.",
+        "texto_ocr": "It takes a long time to deliver the product. I have already bought\nother things on the site and everything has started buying more\nthis time more than a month ."
+      },
+      {
+        "codigo_externo": "OLIST-055",
+        "idioma": "en",
+        "condicion_foto": "luz_baja",
+        "palabras_ref": 35,
+        "palabras_erroneas": 0,
+        "wer_pct": 0.0,
+        "exactitud_palabras_pct": 100.0,
+        "texto_referencia": "Beautiful, practical, but the grill lid is heavier than the body and since the latch for the lid doesn't work with the weight it bounces, the grill handles came crumpled and are also weak",
+        "texto_ocr": "Beautiful , practical , but the grill lid is heavier than the body and since the\nlatch for the lid doesn't work with the weight it bounces, the grill handles\ncame crumpled and are also weak"
+      }
+    ]
+  }
+}

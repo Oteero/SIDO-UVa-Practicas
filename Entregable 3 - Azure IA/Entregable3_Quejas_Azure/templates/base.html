@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CRM Quejas Azure · SIDO UVa{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <main class="pagina">
+    <header class="cabecera">
+      <div class="cabecera-fila">
+        <div>
+          <p class="marca"><span aria-hidden="true"></span> Entregable 3 · CRM Analítico Azure</p>
+          <h1>{% block heading %}Análisis de Quejas{% endblock %}</h1>
+          <p class="introduccion">{% block subtitle %}Cuadro de mando por lotes en Azure SQL, Blob Storage y Servicios Cognitivos.{% endblock %}</p>
+        </div>
+        <nav class="nav-principal" aria-label="Navegación principal">
+          <a href="{{ url_for('dashboard') }}" class="nav-enlace {% if request.endpoint == 'dashboard' %}activo{% endif %}">Cuadro de mando</a>
+          <a href="{{ url_for('evaluacion') }}" class="nav-enlace {% if request.endpoint == 'evaluacion' %}activo{% endif %}">Evaluación calidad</a>
+          <a href="{{ url_for('nueva_queja') }}" class="nav-enlace {% if request.endpoint == 'nueva_queja' %}activo{% endif %}">+ Nueva queja</a>
+          <a href="{{ url_for('vista_extras') }}" class="nav-enlace {% if request.endpoint in ('vista_extras', 'probar_function') %}activo{% endif %}">Extras Azure</a>
+        </nav>
+      </div>
+    </header>
+
+    {% if avisos %}
+    <aside class="aviso">
+      <strong>Modo simulado</strong>
+      <p>Servicios sin configurar o con <code>MODO_SIMULADO=1</code>: {{ avisos | join(', ') }}.</p>
+    </aside>
+    {% endif %}
+
+    {% if error %}
+    <p class="alerta" role="alert">{{ error }}</p>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+    <footer class="autor-pie">
+      <p>Sergio Otero García · Sistemas de Información y Dirección de Organizaciones (SIDO) · Universidad de Valladolid · 2026–2027</p>
+    </footer>
+  </main>
+</body>
+</html>

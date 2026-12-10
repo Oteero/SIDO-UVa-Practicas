@@ -1,0 +1,9 @@
+{
+  "version": "4.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../PowerBI_Inicio.SemanticModel"
+    },
+    "byConnection": null
+  }
+}

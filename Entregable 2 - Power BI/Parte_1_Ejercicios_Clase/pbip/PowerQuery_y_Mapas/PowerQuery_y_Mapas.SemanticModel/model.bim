@@ -1,0 +1,103 @@
+{
+  "compatibilityLevel": 1550,
+  "model": {
+    "culture": "es-ES",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Poblacion_Argentina",
+        "columns": [
+          {
+            "name": "País",
+            "dataType": "string",
+            "sourceColumn": "País",
+            "dataCategory": "Country",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Provincia",
+            "dataType": "string",
+            "sourceColumn": "Provincia",
+            "dataCategory": "StateOrProvince",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Capital",
+            "dataType": "string",
+            "sourceColumn": "Capital",
+            "dataCategory": "City",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Poblacion",
+            "dataType": "int64",
+            "sourceColumn": "Poblacion",
+            "formatString": "#,0",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Latitud",
+            "dataType": "double",
+            "sourceColumn": "Latitud",
+            "dataCategory": "Latitude",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Longitud",
+            "dataType": "double",
+            "sourceColumn": "Longitud",
+            "dataCategory": "Longitude",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Población Total",
+            "expression": "SUM('Poblacion_Argentina'[Poblacion])",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Poblacion_Argentina",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    RutaCsv = \"C:\\Users\\0teero\\OneDrive - UVa\\Documentos\\Uni\\4º Cuarto\\1º Cuatri\\SIDO\\Archivos del campus\\Tema 2 - Aplicación Práctica de la Inteligencia de Negocio\\PowerQuery_y_Mapas\\Población.csv\",",
+                "    OrigenCsv = Csv.Document(File.Contents(RutaCsv), [Delimiter=\";\", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    PromoverEncabezadosCsv = Table.PromoteHeaders(OrigenCsv, [PromoteAllScalars=true]),",
+                "    QuitarColumnasInnecesariasCsv = Table.RemoveColumns(PromoverEncabezadosCsv, {\"Columna 1\"}),",
+                "    FiltrarFilasBasuraCsv = Table.SelectRows(QuitarColumnasInnecesariasCsv, each not Text.StartsWith([Provincia], \"Los datos de\") and not Text.StartsWith([Provincia], \"estar desactualizados\")),",
+                "    CambiarTipoCsv = Table.TransformColumnTypes(FiltrarFilasBasuraCsv, {{\"Provincia\", type text}, {\"Población\", Int64.Type}}),",
+                "    RutaXlsx = \"C:\\Users\\0teero\\OneDrive - UVa\\Documentos\\Uni\\4º Cuarto\\1º Cuatri\\SIDO\\Archivos del campus\\Tema 2 - Aplicación Práctica de la Inteligencia de Negocio\\PowerQuery_y_Mapas\\Población.xlsx\",",
+                "    OrigenXlsx = Excel.Workbook(File.Contents(RutaXlsx), null, true),",
+                "    HojaProvincias = OrigenXlsx{[Item=\"Provincias_Parcial\", Kind=\"Sheet\"]}[Data],",
+                "    EncabezadosProvincias = Table.PromoteHeaders(HojaProvincias, [PromoteAllScalars=true]),",
+                "    TipoProvincias = Table.TransformColumnTypes(EncabezadosProvincias, {{\"País\", type text}, {\"Provincia\", type text}, {\"Capital\", type text}}),",
+                "    HojaCapitales = OrigenXlsx{[Item=\"Capitales_Geog\", Kind=\"Sheet\"]}[Data],",
+                "    EncabezadosCapitales = Table.PromoteHeaders(HojaCapitales, [PromoteAllScalars=true]),",
+                "    TipoCapitales = Table.TransformColumnTypes(EncabezadosCapitales, {{\"Ciudad\", type text}, {\"Latitud\", type number}, {\"Longitud\", type number}}),",
+                "    MergePoblacion = Table.NestedJoin(TipoProvincias, {\"Provincia\"}, CambiarTipoCsv, {\"Provincia\"}, \"PobData\", JoinKind.LeftOuter),",
+                "    ExpandirPoblacion = Table.ExpandTableColumn(MergePoblacion, \"PobData\", {\"Población\"}, {\"Poblacion\"}),",
+                "    MergeGeog = Table.NestedJoin(ExpandirPoblacion, {\"Capital\"}, TipoCapitales, {\"Ciudad\"}, \"GeogData\", JoinKind.LeftOuter),",
+                "    ExpandirGeog = Table.ExpandTableColumn(MergeGeog, \"GeogData\", {\"Latitud\", \"Longitud\"}, {\"Latitud\", \"Longitud\"}),",
+                "    ResultadoFinal = Table.TransformColumnTypes(ExpandirGeog, {",
+                "        {\"País\", type text},",
+                "        {\"Provincia\", type text},",
+                "        {\"Capital\", type text},",
+                "        {\"Poblacion\", Int64.Type},",
+                "        {\"Latitud\", type number},",
+                "        {\"Longitud\", type number}",
+                "    })",
+                "in",
+                "    ResultadoFinal"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

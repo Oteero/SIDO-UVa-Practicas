@@ -1,0 +1,225 @@
+{
+  "id": 0,
+  "resourcePackages": [],
+  "sections": [
+    {
+      "id": 0,
+      "name": "ReportSection1",
+      "displayName": "Visión Comercial y Geográfica",
+      "ordinal": 0,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": [
+        {
+          "x": 16,
+          "y": 12,
+          "z": 1,
+          "width": 165,
+          "height": 88,
+          "config": "{\"name\":\"p1SlicerAnio\",\"layouts\":[{\"id\":0,\"position\":{\"x\":16,\"y\":12,\"z\":1,\"width\":165,\"height\":88}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Dim_Calendario.Anio\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"c\",\"Entity\":\"Dim_Calendario\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"Anio\"},\"Name\":\"Dim_Calendario.Anio\"}]},\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Año'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 191,
+          "y": 12,
+          "z": 2,
+          "width": 175,
+          "height": 88,
+          "config": "{\"name\":\"p1SlicerMacro\",\"layouts\":[{\"id\":0,\"position\":{\"x\":191,\"y\":12,\"z\":2,\"width\":175,\"height\":88}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Dim_Clientes.Macroregion\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"cl\",\"Entity\":\"Dim_Clientes\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"cl\"}},\"Property\":\"Macroregion\"},\"Name\":\"Dim_Clientes.Macroregion\"}]},\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Macrorregión'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 376,
+          "y": 12,
+          "z": 3,
+          "width": 180,
+          "height": 88,
+          "config": "{\"name\":\"p1SlicerPago\",\"layouts\":[{\"id\":0,\"position\":{\"x\":376,\"y\":12,\"z\":3,\"width\":180,\"height\":88}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Fact_Ventas.Metodo_Pago\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Metodo_Pago\"},\"Name\":\"Fact_Ventas.Metodo_Pago\"}]},\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Método de Pago'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 570,
+          "y": 12,
+          "z": 4,
+          "width": 175,
+          "height": 88,
+          "config": "{\"name\":\"p1KpiGmv\",\"layouts\":[{\"id\":0,\"position\":{\"x\":570,\"y\":12,\"z\":4,\"width\":175,\"height\":88}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Fact_Ventas.GMV Total\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"GMV Total\"},\"Name\":\"Fact_Ventas.GMV Total\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'GMV Total (BRL)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 755,
+          "y": 12,
+          "z": 5,
+          "width": 160,
+          "height": 88,
+          "config": "{\"name\":\"p1KpiPedidos\",\"layouts\":[{\"id\":0,\"position\":{\"x\":755,\"y\":12,\"z\":5,\"width\":160,\"height\":88}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Fact_Ventas.Pedidos Únicos\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Pedidos Únicos\"},\"Name\":\"Fact_Ventas.Pedidos Únicos\"}]},\"objects\":{\"labels\":[{\"properties\":{\"labelDisplayUnits\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Pedidos Únicos'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 925,
+          "y": 12,
+          "z": 6,
+          "width": 165,
+          "height": 88,
+          "config": "{\"name\":\"p1KpiTicket\",\"layouts\":[{\"id\":0,\"position\":{\"x\":925,\"y\":12,\"z\":6,\"width\":165,\"height\":88}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Fact_Ventas.Ticket Medio Pedido\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Ticket Medio Pedido\"},\"Name\":\"Fact_Ventas.Ticket Medio Pedido\"}]},\"objects\":{\"labels\":[{\"properties\":{\"labelDisplayUnits\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Ticket Medio'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1100,
+          "y": 12,
+          "z": 7,
+          "width": 164,
+          "height": 88,
+          "config": "{\"name\":\"p1KpiPunt\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1100,\"y\":12,\"z\":7,\"width\":164,\"height\":88}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Fact_Ventas.% Entregas a Tiempo\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"% Entregas a Tiempo\"},\"Name\":\"Fact_Ventas.% Entregas a Tiempo\"}]},\"objects\":{\"labels\":[{\"properties\":{\"labelDisplayUnits\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'% A Tiempo'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 112,
+          "z": 8,
+          "width": 620,
+          "height": 288,
+          "config": "{\"name\":\"p1LineEvol\",\"layouts\":[{\"id\":0,\"position\":{\"x\":16,\"y\":112,\"z\":8,\"width\":620,\"height\":288}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Dim_Calendario.Anio_Mes\",\"active\":true}],\"Y\":[{\"queryRef\":\"Fact_Ventas.GMV Total\"}],\"Y2\":[{\"queryRef\":\"Fact_Ventas.Pedidos Únicos\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"c\",\"Entity\":\"Dim_Calendario\",\"Type\":0},{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"Anio_Mes\"},\"Name\":\"Dim_Calendario.Anio_Mes\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"GMV Total\"},\"Name\":\"Fact_Ventas.GMV Total\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Pedidos Únicos\"},\"Name\":\"Fact_Ventas.Pedidos Únicos\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"Anio_Mes\"}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Evolución Mensual de GMV Total (BRL) y Pedidos Únicos'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 112,
+          "z": 9,
+          "width": 614,
+          "height": 288,
+          "config": "{\"name\":\"p1MapBrasil\",\"layouts\":[{\"id\":0,\"position\":{\"x\":650,\"y\":112,\"z\":9,\"width\":614,\"height\":288}}],\"singleVisual\":{\"visualType\":\"map\",\"projections\":{\"Category\":[{\"queryRef\":\"Dim_Clientes.Ubicacion_Estado\",\"active\":true}],\"Size\":[{\"queryRef\":\"Fact_Ventas.GMV Total\"}],\"Tooltips\":[{\"queryRef\":\"Dim_Clientes.Estado_Nombre\"},{\"queryRef\":\"Fact_Ventas.Pedidos Únicos\"},{\"queryRef\":\"Fact_Ventas.% Entregas con Retraso\"},{\"queryRef\":\"Fact_Ventas.Nota Media Reseña\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"cl\",\"Entity\":\"Dim_Clientes\",\"Type\":0},{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"cl\"}},\"Property\":\"Ubicacion_Estado\"},\"Name\":\"Dim_Clientes.Ubicacion_Estado\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"GMV Total\"},\"Name\":\"Fact_Ventas.GMV Total\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"cl\"}},\"Property\":\"Estado_Nombre\"},\"Name\":\"Dim_Clientes.Estado_Nombre\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Pedidos Únicos\"},\"Name\":\"Fact_Ventas.Pedidos Únicos\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"% Entregas con Retraso\"},\"Name\":\"Fact_Ventas.% Entregas con Retraso\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Nota Media Reseña\"},\"Name\":\"Fact_Ventas.Nota Media Reseña\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Distribución Geográfica del GMV por Estado (Brasil)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 412,
+          "z": 10,
+          "width": 620,
+          "height": 292,
+          "config": "{\"name\":\"p1BarCat\",\"layouts\":[{\"id\":0,\"position\":{\"x\":16,\"y\":412,\"z\":10,\"width\":620,\"height\":292}}],\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Dim_Productos.Categoria\",\"active\":true}],\"Y\":[{\"queryRef\":\"Fact_Ventas.GMV Total\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Dim_Productos\",\"Type\":0},{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Categoria\"},\"Name\":\"Dim_Productos.Categoria\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"GMV Total\"},\"Name\":\"Fact_Ventas.GMV Total\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"GMV Total\"}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Ranking de Categorías de Producto por GMV Total (BRL)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 412,
+          "z": 11,
+          "width": 614,
+          "height": 292,
+          "config": "{\"name\":\"p1DonutPago\",\"layouts\":[{\"id\":0,\"position\":{\"x\":650,\"y\":412,\"z\":11,\"width\":614,\"height\":292}}],\"singleVisual\":{\"visualType\":\"donutChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Fact_Ventas.Metodo_Pago\",\"active\":true}],\"Y\":[{\"queryRef\":\"Fact_Ventas.GMV Total\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Metodo_Pago\"},\"Name\":\"Fact_Ventas.Metodo_Pago\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"GMV Total\"},\"Name\":\"Fact_Ventas.GMV Total\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Distribución de GMV por Método de Pago'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "ReportSection2",
+      "displayName": "Logística, Vendedores y Satisfacción",
+      "ordinal": 1,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": [
+        {
+          "x": 16,
+          "y": 12,
+          "z": 1,
+          "width": 175,
+          "height": 88,
+          "config": "{\"name\":\"p2SlicerEstado\",\"layouts\":[{\"id\":0,\"position\":{\"x\":16,\"y\":12,\"z\":1,\"width\":175,\"height\":88}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Fact_Ventas.Estado_Entrega\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Estado_Entrega\"},\"Name\":\"Fact_Ventas.Estado_Entrega\"}]},\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Estado Entrega'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 201,
+          "y": 12,
+          "z": 2,
+          "width": 175,
+          "height": 88,
+          "config": "{\"name\":\"p2SlicerMacro\",\"layouts\":[{\"id\":0,\"position\":{\"x\":201,\"y\":12,\"z\":2,\"width\":175,\"height\":88}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Dim_Clientes.Macroregion\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"cl\",\"Entity\":\"Dim_Clientes\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"cl\"}},\"Property\":\"Macroregion\"},\"Name\":\"Dim_Clientes.Macroregion\"}]},\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Macrorregión'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 386,
+          "y": 12,
+          "z": 3,
+          "width": 180,
+          "height": 88,
+          "config": "{\"name\":\"p2SlicerPeso\",\"layouts\":[{\"id\":0,\"position\":{\"x\":386,\"y\":12,\"z\":3,\"width\":180,\"height\":88}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Dim_Productos.Segmento_Peso\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Dim_Productos\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Segmento_Peso\"},\"Name\":\"Dim_Productos.Segmento_Peso\"}]},\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Segmento Peso'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 580,
+          "y": 12,
+          "z": 4,
+          "width": 165,
+          "height": 88,
+          "config": "{\"name\":\"p2KpiNota\",\"layouts\":[{\"id\":0,\"position\":{\"x\":580,\"y\":12,\"z\":4,\"width\":165,\"height\":88}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Fact_Ventas.Nota Media Reseña\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Nota Media Reseña\"},\"Name\":\"Fact_Ventas.Nota Media Reseña\"}]},\"objects\":{\"labels\":[{\"properties\":{\"labelDisplayUnits\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Nota Media (★)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 755,
+          "y": 12,
+          "z": 5,
+          "width": 165,
+          "height": 88,
+          "config": "{\"name\":\"p2KpiProm\",\"layouts\":[{\"id\":0,\"position\":{\"x\":755,\"y\":12,\"z\":5,\"width\":165,\"height\":88}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Fact_Ventas.% Promotores (5★)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"% Promotores (5★)\"},\"Name\":\"Fact_Ventas.% Promotores (5★)\"}]},\"objects\":{\"labels\":[{\"properties\":{\"labelDisplayUnits\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'% Promotores (5★)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 930,
+          "y": 12,
+          "z": 6,
+          "width": 165,
+          "height": 88,
+          "config": "{\"name\":\"p2KpiDias\",\"layouts\":[{\"id\":0,\"position\":{\"x\":930,\"y\":12,\"z\":6,\"width\":165,\"height\":88}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Fact_Ventas.Días Medios Entrega\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Días Medios Entrega\"},\"Name\":\"Fact_Ventas.Días Medios Entrega\"}]},\"objects\":{\"labels\":[{\"properties\":{\"labelDisplayUnits\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Días Medios'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1105,
+          "y": 12,
+          "z": 7,
+          "width": 159,
+          "height": 88,
+          "config": "{\"name\":\"p2KpiRetr\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1105,\"y\":12,\"z\":7,\"width\":159,\"height\":88}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Fact_Ventas.% Entregas con Retraso\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"% Entregas con Retraso\"},\"Name\":\"Fact_Ventas.% Entregas con Retraso\"}]},\"objects\":{\"labels\":[{\"properties\":{\"labelDisplayUnits\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'% Con Retraso'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 112,
+          "z": 8,
+          "width": 420,
+          "height": 288,
+          "config": "{\"name\":\"p2ComboMacro\",\"layouts\":[{\"id\":0,\"position\":{\"x\":16,\"y\":112,\"z\":8,\"width\":420,\"height\":288}}],\"singleVisual\":{\"visualType\":\"lineClusteredColumnComboChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Dim_Clientes.Macroregion\",\"active\":true}],\"Y\":[{\"queryRef\":\"Fact_Ventas.Días Medios Entrega\"}],\"Y2\":[{\"queryRef\":\"Fact_Ventas.Nota Media Reseña\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"cl\",\"Entity\":\"Dim_Clientes\",\"Type\":0},{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"cl\"}},\"Property\":\"Macroregion\"},\"Name\":\"Dim_Clientes.Macroregion\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Días Medios Entrega\"},\"Name\":\"Fact_Ventas.Días Medios Entrega\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Nota Media Reseña\"},\"Name\":\"Fact_Ventas.Nota Media Reseña\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Días Medios Entrega vs Nota Media por Macrorregión'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 450,
+          "y": 112,
+          "z": 9,
+          "width": 385,
+          "height": 288,
+          "config": "{\"name\":\"p2ColImpacto\",\"layouts\":[{\"id\":0,\"position\":{\"x\":450,\"y\":112,\"z\":9,\"width\":385,\"height\":288}}],\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Fact_Ventas.Estado_Entrega\",\"active\":true}],\"Y\":[{\"queryRef\":\"Fact_Ventas.Nota Media Reseña\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Estado_Entrega\"},\"Name\":\"Fact_Ventas.Estado_Entrega\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Nota Media Reseña\"},\"Name\":\"Fact_Ventas.Nota Media Reseña\"}]},\"objects\":{\"labels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Impacto del Retraso en Nota Media (4,21 vs 2,26)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 850,
+          "y": 112,
+          "z": 10,
+          "width": 414,
+          "height": 288,
+          "config": "{\"name\":\"p2DonutSent\",\"layouts\":[{\"id\":0,\"position\":{\"x\":850,\"y\":112,\"z\":10,\"width\":414,\"height\":288}}],\"singleVisual\":{\"visualType\":\"donutChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Fact_Ventas.Sentimiento_Resena\",\"active\":true}],\"Y\":[{\"queryRef\":\"Fact_Ventas.Artículos Vendidos\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Sentimiento_Resena\"},\"Name\":\"Fact_Ventas.Sentimiento_Resena\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Artículos Vendidos\"},\"Name\":\"Fact_Ventas.Artículos Vendidos\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Distribución de Sentimiento de Reseña'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 412,
+          "z": 11,
+          "width": 1248,
+          "height": 292,
+          "config": "{\"name\":\"p2TableEstados\",\"layouts\":[{\"id\":0,\"position\":{\"x\":16,\"y\":412,\"z\":11,\"width\":1248,\"height\":292}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Dim_Clientes.Estado_Nombre\"},{\"queryRef\":\"Fact_Ventas.GMV Total\"},{\"queryRef\":\"Fact_Ventas.Pedidos Únicos\"},{\"queryRef\":\"Fact_Ventas.Días Medios Entrega\"},{\"queryRef\":\"Fact_Ventas.% Entregas con Retraso\"},{\"queryRef\":\"Fact_Ventas.Nota Media Reseña\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"cl\",\"Entity\":\"Dim_Clientes\",\"Type\":0},{\"Name\":\"f\",\"Entity\":\"Fact_Ventas\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"cl\"}},\"Property\":\"Estado_Nombre\"},\"Name\":\"Dim_Clientes.Estado_Nombre\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"GMV Total\"},\"Name\":\"Fact_Ventas.GMV Total\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Pedidos Únicos\"},\"Name\":\"Fact_Ventas.Pedidos Únicos\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Días Medios Entrega\"},\"Name\":\"Fact_Ventas.Días Medios Entrega\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"% Entregas con Retraso\"},\"Name\":\"Fact_Ventas.% Entregas con Retraso\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Nota Media Reseña\"},\"Name\":\"Fact_Ventas.Nota Media Reseña\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"GMV Total\"}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Rendimiento Detallado por Estado (Brasil)'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    }
+  ],
+  "config": "{\"version\":\"5.55\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY18SU07\",\"version\":\"3.22\",\"type\":2}},\"activeSectionIndex\":0}"
+}

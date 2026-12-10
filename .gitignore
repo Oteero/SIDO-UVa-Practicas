@@ -1,0 +1,75 @@
+# === Secretos y credenciales locales ===
+.env
+.env.*
+!.env.example
+mis_appsettings.json
+
+# === Entornos virtuales y caché de Python ===
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+uploads_simulado/
+
+# === Datasets crudos, CSVs intermedios pesados y paquetes duplicados de entrega ===
+Datasets/
+**/Entrega_Final/
+**/Datos_Limpios_E2.csv
+**/modelo_estrella/*.csv
+
+# === Copias duplicadas, pasos base del taller e intermedios de renderizado ===
+**/crm-azure-alumnos/despliegue/
+**/crm-azure-alumnos/paso0_flask_base/
+**/crm-azure-alumnos/paso1_blob/
+**/crm-azure-alumnos/paso2_ocr/
+**/crm-azure-alumnos/paso3_traduccion/
+**/crm-azure-alumnos/paso4_publicar/
+**/crm-azure-alumnos/paso5_analisis/
+**/vistas_previas/
+**/html_pdfs/
+**/datos/memoria_entregable3.html
+
+# === Scripts auxiliares de generación/verificación y documentación interna ===
+Entregable 1 - Tratamiento Datos Excel/**/scripts/
+Entregable 1 - Tratamiento Datos Excel/**/RESUMEN_*.md
+Entregable 2 - Power BI/**/scripts/
+Entregable 2 - Power BI/**/documentacion/
+Entregable 2 - Power BI/**/practicas_clase_mapas_powerbi.md
+Entregable 3 - Azure IA/RESUMEN_PRACTICA_AZURE_IA.md
+Entregable 3 - Azure IA/Entregable3_Quejas_Azure/scripts/generar_memoria_pdf.py
+Entregable 3 - Azure IA/evidencias/ejecutar_pruebas_reales.py
+Entregable 3 - Azure IA/evidencias/verificar_webapp_live.py
+Entregable 3 - Azure IA/evidencias/pruebas_azure_reales.json
+Entregable 3 - Azure IA/evidencias/pruebas_webapp_live.json
+
+# === Archivos temporales de Office, Power BI, LaTeX y sistema operativo ===
+~$*.xlsx
+~$*.pptx
+~$*.docx
+*.tmp
+*.db
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+.DS_Store
+Thumbs.db
+desktop.ini
+**/.pbi/
+**/*.abf
+
+# === Entregable 3: binarios/proyecto Power BI y archivos residuales ===
+Entregable 3 - Azure IA/Entregable3_Quejas_Azure/powerbi/INSTRUCCIONES_POWERBI.md
+Entregable 3 - Azure IA/Entregable3_Quejas_Azure/powerbi/*.pbix
+Entregable 3 - Azure IA/Entregable3_Quejas_Azure/powerbi/*.pbip
+Entregable 3 - Azure IA/Entregable3_Quejas_Azure/powerbi/*.Report/
+Entregable 3 - Azure IA/Entregable3_Quejas_Azure/powerbi/*.SemanticModel/
+Entregable 3 - Azure IA/Entregable3_Quejas_Azure/datos/resumen_kpis_real.json
+Entregable 3 - Azure IA/Entregable3_Quejas_Azure/azure_function/empaquetar_deploy.py
+Entregable 3 - Azure IA/crm-azure-alumnos/CAMBIOS.md
+Entregable 3 - Azure IA/crm-azure-alumnos/variables_azure/appsettings_paso4.json
+Entregable 3 - Azure IA/crm-azure-alumnos/variables_azure/appsettings_paso5.json

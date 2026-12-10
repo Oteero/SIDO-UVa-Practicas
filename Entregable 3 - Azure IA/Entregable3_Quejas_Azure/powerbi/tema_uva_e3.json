@@ -1,0 +1,35 @@
+{
+  "name": "UVa SIDO Entregable 3",
+  "dataColors": [
+    "#8C1D2F",
+    "#0F172A",
+    "#1D4ED8",
+    "#059669",
+    "#D97706",
+    "#DC2626",
+    "#7C3AED",
+    "#475569"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0F172A",
+  "tableAccent": "#8C1D2F",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#E2E8F0" } },
+            "radius": 6
+          }
+        ],
+        "title": [
+          {
+            "fontColor": { "solid": { "color": "#0F172A" } },
+            "fontSize": 11
+          }
+        ]
+      }
+    }
+  }
+}

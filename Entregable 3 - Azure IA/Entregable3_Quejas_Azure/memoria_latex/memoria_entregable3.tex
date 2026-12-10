@@ -1,0 +1,449 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage[top=20mm,bottom=20mm,left=18mm,right=18mm,headheight=14pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks,unicode]{hyperref}
+
+% Colores corporativos UVa y auxiliares
+\definecolor{uvaburgundy}{HTML}{8C1D2F}
+\definecolor{slateoscuro}{HTML}{0F172A}
+\definecolor{slategris}{HTML}{475569}
+\definecolor{fondogris}{HTML}{F8FAFC}
+\definecolor{bordegris}{HTML}{CBD5E1}
+\definecolor{diagverde}{HTML}{DCFCE7}
+\definecolor{diagtext}{HTML}{166534}
+\definecolor{notabg}{HTML}{FFFBEB}
+\definecolor{notaborder}{HTML}{D97706}
+\definecolor{azulcaja}{HTML}{EFF6FF}
+\definecolor{verdecaja}{HTML}{F0FDF4}
+\definecolor{moradocaja}{HTML}{FAF5FF}
+\definecolor{naranjacaja}{HTML}{FFF7ED}
+
+% Tipografía y encabezados
+\titleformat{\section}{\large\bfseries\color{uvaburgundy}}{\thesection.}{0.5em}{}[\vspace{-4pt}\textcolor{bordegris}{\rule{\linewidth}{0.8pt}}]
+\titleformat{\subsection}{\normalsize\bfseries\color{slateoscuro}}{\thesubsection.}{0.45em}{}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{slategris}{SIDO · Universidad de Valladolid (Curso 2026--2027)}}
+\fancyhead[R]{\footnotesize\textcolor{slategris}{Entregable 3 · Análisis de quejas en Azure}}
+\fancyfoot[L]{\footnotesize\textcolor{slategris}{Sergio Otero García}}
+\fancyfoot[R]{\footnotesize\textcolor{slategris}{Página \thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Estilo SQL
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{fondogris},
+  frame=single,
+  rulecolor=\color{bordegris},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  keywordstyle=\bfseries\color{uvaburgundy},
+  commentstyle=\itshape\color{slategris},
+  language=SQL,
+  showstringspaces=false
+}
+
+% Cajas simples con LaTeX estándar
+\newcommand{\kpi}[3]{%
+  \fcolorbox{bordegris}{white}{%
+    \begin{minipage}[t]{0.224\textwidth}
+      \vspace{2pt}
+      {\scriptsize\textcolor{slategris}{\textbf{#1}}}\par\vspace{3pt}
+      {\large\bfseries\color{slateoscuro}#2}\par\vspace{3pt}
+      {\scriptsize\textcolor{slategris}{#3}}
+      \vspace{2pt}
+    \end{minipage}%
+  }%
+}
+
+\begin{document}
+
+% ==================== PORTADA Y RESUMEN EJECUTIVO ====================
+\thispagestyle{empty}
+\noindent\textcolor{uvaburgundy}{\rule{\linewidth}{5pt}}\par
+\vspace{14pt}
+{\small\bfseries\color{uvaburgundy} UNIVERSIDAD DE VALLADOLID $\cdot$ GRADO EN INGENIERÍA INFORMÁTICA $\cdot$ DPTO.\ ORGANIZACIÓN DE EMPRESAS}\par
+\vspace{10pt}
+{\huge\bfseries\color{slateoscuro} Entregable 3: Análisis de Quejas de Clientes en Azure}\par
+\vspace{6pt}
+{\large\color{slategris} CRM analítico por lotes con OCR manuscrito, traducción automática, análisis cognitivo, Azure SQL Database y cuadro de mando Flask publicado en Azure App Service.}\par
+\vspace{12pt}
+\noindent\textcolor{bordegris}{\rule{\linewidth}{1pt}}\par
+\vspace{10pt}
+
+\noindent\fcolorbox{bordegris}{fondogris}{%
+  \begin{minipage}{0.965\textwidth}
+    \vspace{5pt}
+    \small
+    \begin{tabular}{@{}p{2.3cm}p{6.2cm}p{2.1cm}p{5.4cm}@{}}
+      \textbf{Alumno:} & Sergio Otero García & \textbf{Asignatura:} & SIDO (Curso 2026--2027) \\
+      \textbf{Correo UVa:} & \footnotesize\texttt{sergio.otero.garcia@estudiantes.uva.es} & \textbf{Suscripción:} & Azure for Students \\
+      \textbf{Nivel:} & Nivel 2 (Texto + 25 fotos OCR) + Extras & \textbf{Web:} & \footnotesize\url{https://app-crm-uva-sog26.azurewebsites.net/} \\
+      \textbf{GitHub:} & \multicolumn{3}{@{}l@{}}{\footnotesize\url{https://github.com/Oteero/SIDO-UVa-Practicas}} \\
+    \end{tabular}
+    \vspace{5pt}
+  \end{minipage}%
+}
+
+\vspace{14pt}
+\noindent
+\kpi{DATASET}{150 quejas}{125 texto $\cdot$ 25 fotos (OCR)}%
+\hfill
+\kpi{MULTILINGÜE}{4 idiomas}{80,0\,\% negativas (120/150)}%
+\hfill
+\kpi{EVALUACIÓN (50)}{76,0\,\% vs 54,0\,\%}{Reglas vs \texttt{gpt-4.1-mini}}%
+\hfill
+\kpi{OCR (10 FOTOS)}{99,63\,\%}{1/273 errores palabra}
+
+\vspace{14pt}
+\noindent\fcolorbox{notaborder}{notabg}{%
+  \begin{minipage}{0.965\textwidth}
+    \vspace{5pt}
+    \textbf{Resumen ejecutivo.} Este documento presenta el diseño técnico, despliegue en producción y evaluación empírica de una plataforma CRM para el análisis multilingüe de quejas de clientes sobre \textbf{Microsoft Azure}. La solución desacopla la ingesta y el procesamiento cognitivo por lotes (\texttt{cargar\_dataset.py}, \texttt{procesar.py} y la Azure Function \texttt{func-crm-uva-sog26} sobre \textbf{Blob Storage} y \textbf{Azure SQL Database}) de la capa analítica de visualización publicada en \textbf{Azure App Service Linux (F1)}. Se procesaron \textbf{150 quejas reales anonimizadas} en 4 idiomas (\texttt{pt}, \texttt{en}, \texttt{fr}, \texttt{es}) sin errores de ejecución, logrando un \textbf{99,63\,\% de exactitud OCR} en fotografías sintéticas con degradación realista y un \textbf{76,0\,\% de acierto} mediante reglas léxicas calibradas frente al \textbf{54,0\,\%} de un prompt \textit{zero-shot} mínimo en \texttt{gpt-4.1-mini}. Además, se implementan la totalidad de extensiones avanzadas: \textbf{Identidad Administrada (Entra ID RBAC)} sin claves para 5 servicios, \textbf{Azure Function} programada/HTTP, ingesta automática de correo (\textbf{IMAP SSL, \texttt{.eml} y webhook Logic Apps}), comparativa Reglas vs.\ IA, alta interactiva en vivo (\texttt{/nueva}), exportación CSV, evolución mensual y vista analítica \texttt{dbo.vw\_quejas\_powerbi} para \textbf{Power BI Desktop}.
+    \vspace{5pt}
+  \end{minipage}%
+}
+
+\vfill
+\begin{center}
+  \small\color{slategris}
+  Documento generado para la convocatoria del Primer Cuatrimestre $\cdot$ Curso Académico 2026--2027 $\cdot$ Valladolid
+\end{center}
+\newpage
+
+% ==================== 1. DATASET ====================
+\section{Dataset seleccionado, anonimización y generación de fotos OCR}
+
+Para alimentar el sistema con incidencias verosímiles se ha partido del conjunto público \textbf{Olist Brazilian E-Commerce Dataset} disponible en Kaggle (\texttt{olist\_order\_reviews\_dataset.csv}, enlazado mediante \texttt{order\_id} con las categorías de producto traducidas en \texttt{product\_category\_name\_translation.csv}). Su licencia de publicación es \textbf{Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0)}, que permite expresamente su uso, transformación y análisis con fines académicos sin explotación comercial citando la procedencia.
+
+Se filtraron valoraciones negativas reales (\texttt{review\_score} igual a \texttt{1} o \texttt{2}) registradas entre marzo de 2017 y agosto de 2018 para preservar la serie temporal mensual, extrayendo mediante \texttt{scripts/preparar\_dataset.py} una muestra equilibrada y deduplicada de \textbf{150 quejas únicas} entre 55 y 220 caracteres:
+
+\begin{itemize}
+  \item \textbf{Anonimización estricta sin datos personales:} antes de guardar el dataset final (\texttt{datos/quejas\_dataset.csv}), todas las cadenas se filtraron con expresiones regulares sustituyendo direcciones de correo (\texttt{[correo]}), enlaces URL (\texttt{[enlace]}), secuencias numéricas largas o identificadores (\texttt{[referencia]}) y nombres propios tras fórmulas personales (\texttt{[cliente]}).
+  \item \textbf{Distribución multilingüe en 4 idiomas:} 50 reseñas se mantuvieron en su idioma original portugués (\texttt{pt}) y, mediante llamadas en bloque a \textbf{Azure AI Translator (F0)}, se tradujeron subconjuntos disjuntos al inglés (\texttt{en}, 45), francés (\texttt{fr}, 30) y español (\texttt{es}, 25).
+  \item \textbf{Generación local de 25 fotografías OCR (0 tokens LLM):} se seleccionaron 25 quejas repartidas en los 4 idiomas (\texttt{es}: 7, \texttt{en}: 7, \texttt{fr}: 6, \texttt{pt}: 5) y se renderizaron localmente como archivos JPEG con \texttt{Pillow} combinando fuentes manuscritas y tipográficas de Windows (\texttt{Inkfree}, \texttt{MV Boli}, \texttt{Freestyle Script}, \texttt{Courier}) bajo \textbf{6 condiciones visuales realistas}: \texttt{limpia}, \texttt{cuadriculada} (cuadrícula de libreta escolar y margen rojo), \texttt{arrugada\_sombra} (gradiente diagonal, pliegues y rotación), \texttt{luz\_baja} (fondo oscuro y contraste reducido), \texttt{cursiva\_dificil} y \texttt{desenfoque} (filtro \textit{GaussianBlur}).
+  \item \textbf{Conjunto de evaluación (\texttt{evaluacion.csv}):} se revisaron y etiquetaron \textbf{50 quejas representativas}: las \textbf{10 fotografías} evaluadoras (cubriendo las 6 condiciones en \texttt{pt} y \texttt{en}) junto con \textbf{40 quejas de texto} repartidas exactamente en 10 por cada idioma (\texttt{pt}, \texttt{en}, \texttt{fr}, \texttt{es}). Para las 10 fotos se conservó además su texto exacto de referencia para calcular el \textit{Word Error Rate} (WER).
+\end{itemize}
+
+% ==================== 2. ARQUITECTURA ====================
+\section{Arquitectura propuesta y justificación de servicios Azure}
+
+La arquitectura separa de forma estricta el \textbf{proceso asíncrono por lotes} (ejecutado desde consola mediante \texttt{cargar\_dataset.py} y \texttt{procesar.py}) de la \textbf{web de consulta} publicada en Azure App Service. Esta separación evita tiempos de espera agotados (\textit{timeouts}) en el plan gratuito F1, permite aplicar reintentos con espera exponencial ante respuestas \texttt{429 Too Many Requests} de los niveles F0 y garantiza que el usuario consulte instantáneamente resultados precalculados en Azure SQL Database.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=7mm and 9mm,
+  caja/.style={draw, rounded corners=4pt, minimum height=11mm, align=center, font=\footnotesize, inner sep=4pt},
+  flecha/.style={-{Stealth[length=2.2mm]}, thick, color=slategris}
+]
+  \node[caja, draw=uvaburgundy, fill=fondogris, text width=28mm] (ds) {\textbf{Ingesta múltiple}\\{\scriptsize Olist $\cdot$ Correos \texttt{.eml}/IMAP\\Webhook Logic Apps}};
+  \node[caja, draw=blue!70!black, fill=azulcaja, text width=28mm, below=7mm of ds] (blob) {\textbf{Blob Storage}\\{\scriptsize \texttt{quejas-fotos} (RBAC MI)}};
+  \node[caja, draw=uvaburgundy, fill=red!5, text width=34mm, right=9mm of ds, yshift=-9mm] (batch) {\textbf{Lotes + Function}\\{\scriptsize \texttt{func-crm-uva-sog26}\\1. Vision OCR $\cdot$ Translator\\2. Language $\cdot$ \texttt{gpt-4.1-mini}}};
+
+  \node[caja, draw=green!60!black, fill=verdecaja, text width=35mm, right=10mm of batch, yshift=13mm] (cog) {\textbf{AI Vision $\cdot$ Language}\\{\scriptsize Translator (F0) $\cdot$ Entra ID}};
+  \node[caja, draw=purple!70!black, fill=moradocaja, text width=34mm, right=10mm of batch] (oai) {\textbf{Azure OpenAI (S0)}\\{\scriptsize \texttt{gpt-4.1-mini} (Entra ID)}};
+  \node[caja, draw=orange!80!black, fill=naranjacaja, text width=34mm, right=10mm of batch, yshift=-13mm] (sql) {\textbf{Azure SQL Database}\\{\scriptsize \texttt{sqldb-quejas-uva} + vista PBI}};
+
+  \node[caja, draw=slateoscuro, fill=fondogris, text width=34mm, right=9mm of oai, minimum height=22mm] (web) {\textbf{Web Flask + Power BI}\\{\scriptsize \texttt{app-crm-uva-sog26} (F1)\\$\bullet$ Panel, CSV, \texttt{/nueva}\\$\bullet$ \texttt{/evaluacion}, \texttt{/extras}\\$\bullet$ \texttt{dbo.vw\_quejas\_powerbi}}};
+
+  \draw[flecha] (ds) -- (blob);
+  \draw[flecha] (ds.east) -- (batch.west |- ds.east);
+  \draw[flecha] (blob.east) -- (batch.west |- blob.east);
+  \draw[flecha] (batch.east) -- (cog.west);
+  \draw[flecha] (batch.east) -- (oai.west);
+  \draw[flecha] (batch.east) -- (sql.west);
+  \draw[flecha] (sql.east) -- (web.west);
+\end{tikzpicture}
+\caption{Arquitectura desacoplada entre procesamiento por lotes y cuadro de mando web en Azure.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{3.2cm} X@{}}
+\toprule
+\textbf{Recurso Azure} & \textbf{Región y Plan} & \textbf{Justificación técnica en la solución} \\
+\midrule
+\texttt{stcrmuvasog26} (Blob Storage) & \texttt{germanywestcentral} $\cdot$ Standard LRS & Contenedor privado \texttt{quejas-fotos} sin acceso anónimo; las imágenes se sirven de forma controlada desde Flask (\texttt{/foto/<blob>}). \\
+\texttt{sql-sido-bec-sog26} / \texttt{sqldb-quejas-uva} & \texttt{belgiumcentral} $\cdot$ Edición \textbf{Free} & Motor relacional T-SQL sin coste dentro de las restricciones regionales detectadas para Azure for Students. \\
+\texttt{vision-crm-uva-sog26} & \texttt{germanywestcentral} $\cdot$ \textbf{F0} & Endpoint \textit{Image Analysis 4.0} (\texttt{READ}) optimizado para texto manuscrito e impreso; control de pausa ante 20 req/min. \\
+\texttt{translator-crm-uva-sog26} & \texttt{germanywestcentral} $\cdot$ \textbf{F0} & Detección automática del idioma con nivel de confianza y traducción uniforme al español antes de clasificar. \\
+\texttt{language-crm-uva-sog26} & \texttt{germanywestcentral} $\cdot$ \textbf{F0} & Sentimiento (\texttt{Positivo}, \texttt{Neutro}, \texttt{Negativo}, \texttt{Mixto}) y frases clave agrupando \textbf{10 documentos por petición} (15 llamadas totales). \\
+\texttt{oai-crm-uva-sog26} (\texttt{gpt-4.1-mini}) & \texttt{germanywestcentral} $\cdot$ S0 GlobalStandard & Desplegado por cuota 0 TPM en \texttt{gpt-5.4-mini}; permite evaluar la clasificación mediante LLM vía Responses API \texttt{v1}. \\
+\texttt{app-crm-uva-sog26} (App Service) & \texttt{italynorth} $\cdot$ Linux \textbf{F1} (Python 3.12) & Aloja el cuadro de mando Flask + Chart.js sin coste fijo mensual usando \texttt{pymssql}, \texttt{gunicorn} e Identidad Administrada. \\
+\texttt{func-crm-uva-sog26} (Azure Function) & \texttt{germanywestcentral} $\cdot$ Consumption (Python 3.12) & Ejecución serverless por lotes mediante \textit{Timer Trigger} cada 30 min y disparo HTTP bajo demanda autenticado por \textit{Function Key}. \\
+\bottomrule
+\end{tabularx}
+\caption{Inventario de servicios desplegados en \texttt{rg-crm-uva} y justificación de arquitectura.}
+\end{table}
+
+% ==================== 3. MODELO DE DATOS ====================
+\section{Esquema de base de datos y consultas principales}
+
+El modelo relacional creado en \texttt{sql/schema.sql} normaliza el catálogo de tipos, la cola de entrada de quejas, los resultados del análisis cognitivo (tanto reglas como IA) y el conjunto dorado de evaluación:
+
+\begin{itemize}
+  \item \textbf{\texttt{dbo.tipos}}: \texttt{id} (PK identidad), \texttt{codigo} (único: \texttt{entrega}, \texttt{producto\_defectuoso}, \texttt{facturacion}, \texttt{atencion\_recibida}, \texttt{problema\_tecnico}, \texttt{otros}), \texttt{nombre}, \texttt{descripcion}.
+  \item \textbf{\texttt{dbo.quejas}}: \texttt{id} (PK), \texttt{codigo\_externo} (único), \texttt{formato} (\texttt{texto}/\texttt{foto}), \texttt{texto\_original}, \texttt{url\_blob}, \texttt{fecha}, \texttt{canal}, \texttt{producto}, \texttt{condicion\_foto}, \texttt{idioma\_esperado}, \texttt{procesada} (\texttt{BIT}), \texttt{fecha\_carga}.
+  \item \textbf{\texttt{dbo.analisis}}: \texttt{id} (PK), \texttt{id\_queja} (FK única en cascada), \texttt{texto\_extraido}, \texttt{idioma}, \texttt{confianza\_idioma}, \texttt{texto\_es}, \texttt{sentimiento}, \texttt{etiqueta\_sentimiento}, \texttt{score\_positivo/neutro/negativo}, \texttt{frases\_clave} (JSON), \texttt{id\_tipo} (FK reglas), \texttt{id\_tipo\_ia} (FK IA), \texttt{metodo\_clasificacion}, \texttt{tiempo\_reglas\_ms}, \texttt{tiempo\_ia\_ms}, \texttt{tokens\_ia}, \texttt{fecha\_analisis}, \texttt{error}.
+  \item \textbf{\texttt{dbo.evaluacion}}: \texttt{id} (PK), \texttt{id\_queja} (FK única en cascada), \texttt{tipo\_correcto}, \texttt{texto\_correcto}.
+\end{itemize}
+
+\begin{lstlisting}[caption={Consultas T-SQL principales empleadas por el proceso por lotes, el cuadro de mando y la evaluación.}]
+-- 1) Lectura idempotente de quejas pendientes en procesar.py
+SELECT id, codigo_externo, formato, texto_original, url_blob, idioma_esperado
+FROM quejas WHERE procesada = 0 ORDER BY id;
+
+-- 2) Agregacion para KPIs, graficos y sentimiento por tipo en app.py
+SELECT q.id, q.formato, q.fecha, a.idioma, a.etiqueta_sentimiento, a.sentimiento,
+       a.frases_clave, t.codigo AS tipo_codigo, t.nombre AS tipo_nombre
+FROM quejas q
+LEFT JOIN analisis a ON a.id_queja = q.id
+LEFT JOIN tipos t ON t.id = a.id_tipo
+WHERE q.procesada = 1;
+
+-- 3) Cruce empirico para matrices de confusion y WER OCR en evaluar_calidad.py
+SELECT q.codigo_externo, q.formato, q.condicion_foto, ev.tipo_correcto, ev.texto_correcto,
+       a.texto_extraido, a.idioma, a.tiempo_reglas_ms, a.tiempo_ia_ms, a.tokens_ia,
+       t.codigo AS tipo_reglas, tia.codigo AS tipo_ia
+FROM evaluacion ev
+JOIN quejas q ON q.id = ev.id_queja
+LEFT JOIN analisis a ON a.id_queja = q.id
+LEFT JOIN tipos t ON t.id = a.id_tipo
+LEFT JOIN tipos tia ON tia.id = a.id_tipo_ia;
+\end{lstlisting}
+
+% ==================== 4. EVALUACIÓN DE CALIDAD ====================
+\section{Resultados de la evaluación de calidad}
+
+\subsection{Clasificación: Reglas en Python frente a Azure OpenAI (50 quejas etiquetadas)}
+
+En una primera iteración con reglas generales, la exactitud inicial se situó en el 42,0\,\% porque locuciones habituales en las traducciones de Olist (como \textit{«no ha llegado»}, \textit{«calidad pobre»} o \textit{«no devolvieron»}) caían en la categoría residual \texttt{otros}. Tras ampliar el diccionario \texttt{REGLAS\_POR\_TIPO} en \texttt{servicios/language.py} y reclasificar localmente sobre el texto traducido en SQL (\textbf{0 tokens extra consumidos}), la exactitud de las reglas ascendió al \textbf{76,0\,\% (38/50 aciertos)}, frente al \textbf{54,0\,\% (27/50)} alcanzado por \texttt{gpt-4.1-mini} usando un prompt \textit{zero-shot} mínimo sin descripciones ni ejemplos de categoría.
+
+El contraste pone de manifiesto dos lecciones de ingeniería: (1) un prompt mínimo sin definiciones tiende a colapsar en la primera clase dominante (\texttt{entrega} concentró 33 de las 50 predicciones de la IA, absorbiendo 6/6 de facturación y 7/9 de atención), mientras que (2) unas reglas calibradas con léxico del negocio logran mejor rendimiento global con \textbf{0,07\,ms/queja} frente a \textbf{1.630,27\,ms/queja} de la API LLM (y un consumo de 4.963 tokens en la muestra de 50, 15.010 tokens en el total de 150).
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Matriz de confusión $\cdot$ Reglas (76,0\,\%)}\\[4pt]
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Real \textbackslash\ Pred} & \textbf{Ent.} & \textbf{Def.} & \textbf{Fac.} & \textbf{Ate.} & \textbf{Téc.} & \textbf{Otr.} \\
+\midrule
+\textbf{Entrega} & \cellcolor{diagverde}\textbf{10} & 1 & 0 & 0 & 1 & 2 \\
+\textbf{Prod.\ def.} & 2 & \cellcolor{diagverde}\textbf{12} & 2 & 0 & 1 & 0 \\
+\textbf{Facturac.} & 1 & 0 & \cellcolor{diagverde}\textbf{5} & 0 & 0 & 0 \\
+\textbf{Atención} & 2 & 0 & 0 & \cellcolor{diagverde}\textbf{7} & 0 & 0 \\
+\textbf{P.\ técnico} & 0 & 0 & 0 & 0 & \cellcolor{diagverde}\textbf{3} & 0 \\
+\textbf{Otros} & 0 & 0 & 0 & 0 & 0 & \cellcolor{diagverde}\textbf{1} \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Matriz de confusión $\cdot$ \texttt{gpt-4.1-mini} (54,0\,\%)}\\[4pt]
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Real \textbackslash\ Pred} & \textbf{Ent.} & \textbf{Def.} & \textbf{Fac.} & \textbf{Ate.} & \textbf{Téc.} & \textbf{Otr.} \\
+\midrule
+\textbf{Entrega} & \cellcolor{diagverde}\textbf{14} & 0 & 0 & 0 & 0 & 0 \\
+\textbf{Prod.\ def.} & 5 & \cellcolor{diagverde}\textbf{12} & 0 & 0 & 0 & 0 \\
+\textbf{Facturac.} & 6 & 0 & 0 & 0 & 0 & 0 \\
+\textbf{Atención} & 7 & 1 & 1 & 0 & 0 & 0 \\
+\textbf{P.\ técnico} & 0 & 2 & 0 & 0 & \cellcolor{diagverde}\textbf{1} & 0 \\
+\textbf{Otros} & 1 & 0 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\caption{Comparativa de matrices de confusión sobre las 50 quejas evaluadas manualmente.}
+\end{table}
+
+\subsection{Calidad del OCR con Azure AI Vision (10 fotografías $\cdot$ 273 palabras)}
+
+Evaluando el \textit{Word Error Rate} (WER por distancia de Levenshtein a nivel de palabra normalizada) sobre 10 fotografías que cubren las 6 condiciones visuales en portugués e inglés, \textbf{AI Vision Read 4.0} obtuvo una \textbf{exactitud global del 99,63\,\%} con \textbf{1 único error en 273 palabras}. Soportó al 100\,\% el papel cuadriculado, las arrugas con sombra, la caligrafía cursiva e incluso el desenfoque gaussiano; únicamente erró una abreviatura informal portuguesa (\texttt{qdo} reconocida como \texttt{ado}) en condiciones severas de baja iluminación y contraste reducido (\texttt{OLIST-004}, condición \texttt{luz\_baja}).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Condición fotográfica} & \textbf{Fotos} & \textbf{Palabras ref.} & \textbf{Errores palabra} & \textbf{WER (\%)} & \textbf{Exactitud (\%)} \\
+\midrule
+\texttt{limpia} & 2 & 45 & 0 & 0,00\,\% & \textbf{100,00\,\%} \\
+\texttt{cuadriculada} & 2 & 33 & 0 & 0,00\,\% & \textbf{100,00\,\%} \\
+\texttt{arrugada\_sombra} & 2 & 60 & 0 & 0,00\,\% & \textbf{100,00\,\%} \\
+\texttt{luz\_baja} & 2 & 69 & 1 & 1,45\,\% & \textbf{98,55\,\%} \\
+\texttt{cursiva\_dificil} & 1 & 37 & 0 & 0,00\,\% & \textbf{100,00\,\%} \\
+\texttt{desenfoque} & 1 & 29 & 0 & 0,00\,\% & \textbf{100,00\,\%} \\
+\midrule
+\textbf{Total conjunto OCR} & \textbf{10} & \textbf{273} & \textbf{1} & \textbf{0,37\,\%} & \textbf{99,63\,\%} \\
+\bottomrule
+\end{tabular}
+\caption{Resultados de exactitud OCR por condición visual sobre 10 fotografías evaluadas.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.47\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{figuras/queja_004_pt_luz_baja.jpg}\\[3pt]
+  {\scriptsize \textbf{Muestra \texttt{luz\_baja} (\texttt{OLIST-004}, 97,06\,\%):} error único \texttt{qdo} $\rightarrow$ \texttt{ado}.}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.47\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{figuras/queja_005_pt_cursiva_dificil.jpg}\\[3pt]
+  {\scriptsize \textbf{Muestra \texttt{cursiva\_dificil} (\texttt{OLIST-005}, 100,00\,\%):} lectura íntegra.}
+\end{minipage}
+\caption{Ejemplos visuales del conjunto de evaluación OCR con degradación controlada.}
+\end{figure}
+
+% ==================== 5. CUADRO DE MANDO WEB ====================
+\section{Cuadro de mando web y funcionalidades implementadas}
+
+La web Flask desplegada en \url{https://app-crm-uva-sog26.azurewebsites.net/} consulta únicamente \texttt{sqldb-quejas-uva} y entrega las fotografías privadas de Blob Storage a través de una ruta controlada, evitando tiempos de espera y exposiciones públicas:
+
+\begin{itemize}
+  \item \textbf{Panel principal (\texttt{GET /}):} tarjetas KPI (150 quejas, 4 idiomas, 125 texto / 25 fotos, 80,0\,\% negativas), seis gráficos interactivos con \texttt{Chart.js} (quejas por tipo, sentimiento, idioma, formato, sentimiento apilado por tipo y evolución mensual 2017-03--2018-08), nube con las 15 frases clave más repetidas, tabla con filtros combinados y exportación directa a CSV (\texttt{/exportar.csv}).
+  \item \textbf{Ficha de detalle (\texttt{GET /queja/<id>}) y visor privado (\texttt{GET /foto/<blob>}):} presenta el original (texto o imagen descargada de \texttt{quejas-fotos}), transcripción OCR cuando aplica, traducción al español, desglose de puntuaciones de sentimiento, frases clave y comparativa lado a lado entre reglas y \texttt{gpt-4.1-mini}.
+  \item \textbf{Evaluación (\texttt{GET /evaluacion}), alta en vivo (\texttt{GET/POST /nueva}) y panel \texttt{/extras}:} publica en la web las matrices de confusión y tabla WER, permite registrar una queja nueva al instante y centraliza en \texttt{/extras} el estado en vivo de Managed Identity, la invocación a \texttt{func-crm-uva-sog26}, el webhook de correo y la vista SQL para Power BI.
+\end{itemize}
+
+% ==================== 6. EXTENSIONES AVANZADAS (EXTRAS) ====================
+\section{Extensiones avanzadas e integraciones en Azure (Extras)}
+
+Además de los extras analíticos integrados en el panel principal (comparativa Reglas vs.\ IA, formulario en vivo \texttt{/nueva}, evolución mensual y exportación CSV), se han desplegado y verificado las cuatro extensiones arquitectónicas del catálogo opcional:
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{4.1cm} X@{}}
+\toprule
+\textbf{Extensión implementada} & \textbf{Componentes clave} & \textbf{Comportamiento verificado en Azure} \\
+\midrule
+\textbf{Identidad Administrada (Entra ID / RBAC)} & \texttt{servicios/identidad.py}, subdominios propios, roles RBAC en \texttt{app-crm-uva-sog26} y \texttt{func-crm-uva-sog26}. & 5 de 6 servicios (\textbf{Blob Storage, AI Vision, AI Translator, AI Language y Azure OpenAI}) operan en producción sin API keys ni cadena de conexión mediante \texttt{DefaultAzureCredential}. \\
+\textbf{Azure Function por lotes (\texttt{func-crm-uva-sog26})} & \texttt{azure\_function/function\_app.py}, \textit{Timer Trigger} (\texttt{0 */30 * * * *}) y HTTP trigger. & Plan Consumption Linux (Python 3.12) con Managed Identity activa; responde \texttt{HTTP 200} con \texttt{procesadas: 0, errores: 0} y botón de prueba directa desde \texttt{/extras}. \\
+\textbf{Ingesta automática de correo electrónico} & \texttt{servicios/correo.py}, \texttt{importar\_correos.py}, muestras \texttt{.eml}, webhook \texttt{/api/webhook-correo}. & Admite buzón IMAP SSL, carpetas \texttt{.eml} (texto y foto adjunta) y flujos Logic Apps / Power Automate autenticados por token, con anonimización PII e idempotencia por \texttt{Message-ID}. \\
+\textbf{Power BI conectado a Azure SQL} & Vista \texttt{dbo.vw\_quejas\_powerbi} en \texttt{sql/schema.sql} y carpeta \texttt{powerbi/} (M, DAX y tema UVa). & Vista relacional consolidada con 31 columnas analíticas sobre las 150 quejas y guía lista para importar en Power BI Desktop. \\
+\bottomrule
+\end{tabularx}
+\caption{Resumen técnico de las extensiones avanzadas desplegadas y verificadas en producción.}
+\end{table}
+
+\noindent\textbf{Nota técnica sobre Entra ID en Azure SQL Database:} el tenant académico UVa permite asignar identidades administradas y roles RBAC sobre Storage y Cognitive Services, pero el controlador Linux ligero \texttt{pymssql}/FreeTDS utilizado en el plan F1 no admite autenticación interactiva ni tokens Entra ID nativos sin librerías ODBC de Microsoft; por este motivo, únicamente la conexión T-SQL mantiene usuario y contraseña en las variables protegidas de App Service mientras el resto de la arquitectura opera \textit{keyless}.
+
+% ==================== 6. CONCLUSIONES DE NEGOCIO ====================
+\section{Conclusiones de negocio y análisis descriptivo}
+
+Tras procesar en lotes de 10 la totalidad de las \textbf{150 quejas} sin ningún error registrado (\texttt{errores = 0}), el sentimiento \textbf{Negativo} alcanza el \textbf{80,0\,\%} (120 casos), seguido de Neutro (12), Positivo (11, comentarios donde el cliente elogia el trato pero califica bajo el pedido) y Mixto (7).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Tipo de queja} & \textbf{Volumen (\% total)} & \textbf{Negativas (\% en tipo)} & \textbf{Neutro} & \textbf{Mixto} & \textbf{Positivo} \\
+\midrule
+\textbf{Entrega} & 49 (32,7\,\%) & 41 (83,7\,\%) & 3 & 2 & 3 \\
+\textbf{Producto defectuoso} & 35 (23,3\,\%) & 26 (74,3\,\%) & 1 & 4 & 4 \\
+\textbf{Facturación} & 21 (14,0\,\%) & 16 (76,2\,\%) & 3 & 1 & 1 \\
+\textbf{Atención recibida} & 20 (13,3\,\%) & 17 (85,0\,\%) & 2 & 0 & 1 \\
+\textbf{Otros} & 14 (9,3\,\%) & 10 (71,4\,\%) & 2 & 0 & 2 \\
+\textbf{Problema técnico} & 11 (7,3\,\%) & 10 (90,9\,\%) & 1 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Distribución de volumen y sentimiento cruzado por categoría sobre las 150 quejas.}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Cuello de botella logístico y de cumplimiento:} \textit{Entrega} (32,7\,\%) y \textit{Producto defectuoso} (23,3\,\%) acumulan el \textbf{56,0\,\% de todas las quejas}, con un 83,7\,\% y 74,3\,\% de negatividad respectivamente. Los clientes denuncian incumplimientos reiterados del plazo prometido, paquetes retenidos y recepción de tallas, colores o cantidades distintas a lo pedido.
+  \item \textbf{Mayor intensidad de enfado en posventa:} aunque menos frecuentes, \textit{Problema técnico} (90,9\,\% negativas) y \textit{Atención recibida} (85,0\,\% negativas) generan la mayor frustración por respuestas automáticas sin resolución ni canales telefónicos efectivos para gestionar devoluciones.
+  \item \textbf{Estacionalidad y términos clave:} la evolución mensual muestra picos en noviembre--diciembre de 2017 (10 y 13 incidencias, campaña navideña) y marzo--abril de 2018 (17 y 14 incidencias). Las frases clave más frecuentes fueron \texttt{producto} (77), \texttt{pedido} (16), \texttt{web} (12), \texttt{respuesta} (11), \texttt{compra} (10), \texttt{lannister} (10), \texttt{entrega} (10), \texttt{tienda} (10), \texttt{factura} (8) y \texttt{foto} (7).
+  \item \textbf{Recomendaciones para la dirección:} (1) auditar acuerdos de nivel de servicio (SLA) con transportistas y lanzar avisos preventivos antes de expirar la fecha de entrega; (2) implantar doble verificación por código de barras y peso en almacén para evitar artículos faltantes o erróneos; y (3) automatizar los reembolsos en cancelaciones tempranas eliminando correos automáticos sin seguimiento.
+\end{itemize}
+
+% ==================== 7. COSTES ====================
+\section{Análisis de costes y proyección para 100.000 quejas/mes}
+
+En la ejecución completa de la práctica sobre \textbf{Azure for Students}, casi la totalidad del consumo quedó cubierta por los niveles gratuitos: App Service \textbf{F1} (0\,USD), Azure SQL \textbf{Free} (0\,USD), AI Vision \textbf{F0} (25 de 5.000 tx/mes), Translator \textbf{F0} (~42.000 de 2\,M caracteres/mes) y AI Language \textbf{F0} (300 de 5.000 registros/mes). Únicamente el almacenamiento de 25 fotografías en Blob Storage ($\approx$1\,MB) y los \textbf{15.010 tokens totales} consumidos en \texttt{gpt-4.1-mini} generaron un cargo residual inferior a \textbf{0,02\,USD}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm} X >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+\textbf{Servicio Azure} & \textbf{Hipótesis de consumo (100.000 quejas/mes)} & \textbf{Plan / Nivel recomendado} & \textbf{Coste mensual est.} \\
+\midrule
+AI Vision (OCR) & 15\,\% fotografías (15.000 páginas Read API; resto texto) & S1 (1,00 USD / 1.000 tx) & $\approx$ 15,00 USD \\
+Azure AI Translator & 100.000 $\times$ 500 caracteres = 50\,M car./mes & S1 pago por uso (10 USD / M car.) & $\approx$ 500,00 USD \\
+Azure AI Language & 100.000 sent.\ + 100.000 frases = 200.000 reg.\ en lotes & Standard S (escala por volumen) & $\approx$ 120,00 USD \\
+Azure SQL Database & 100.000 filas/mes + consultas del panel ($\approx$10\,GB) & Serverless GP 1--2 vCores o S1/S2 & $\approx$ 15,00 -- 30,00 USD \\
+Blob Storage (LRS) & 15.000 fotos/mes ($\approx$15\,GB acumulados) y lecturas & Estándar LRS (Hot) & $\approx$ 0,50 USD \\
+App Service (Flask) & Disponibilidad continua 24/7 sin tope de 60 min/día & Basic B1 Linux & $\approx$ 13,14 USD \\
+Azure OpenAI (opc.) & $\approx$100 tokens/queja = 10\,M tokens totales & \texttt{gpt-4.1-mini} (si se activa IA) & $\approx$ 5,20 USD (0 USD reglas) \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Total estimado en producción (100.000 quejas/mes $\cdot$ 85\,\% texto / 15\,\% foto)}} & \textbf{$\approx$ 664 -- 684 USD / mes} \\
+\bottomrule
+\end{tabularx}
+\caption{Estimación de costes mensuales en producción con la calculadora de precios de Azure.}
+\end{table}
+
+\noindent\fcolorbox{notaborder}{notabg}{%
+  \begin{minipage}{0.965\textwidth}
+    \vspace{4pt}
+    \textbf{Palanca principal de ahorro en producción:} el 73\,\% del coste estimado ($\approx$500\,USD/mes) recae en la traducción masiva. Detectar el idioma localmente (o aprovechar canales ya declarados en español) para traducir únicamente las quejas extranjeras, junto con el uso exclusivo del clasificador por reglas calibradas, permite reducir la factura mensual en más de un 50\,\%.
+    \vspace{4pt}
+  \end{minipage}%
+}
+
+% ==================== 8. PROBLEMAS Y SOLUCIONES ====================
+\section{Problemas encontrados y soluciones aplicadas}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{4.1cm} X@{}}
+\toprule
+\textbf{Problema encontrado} & \textbf{Causa técnica identificada} & \textbf{Solución implementada} \\
+\midrule
+Bloqueo regional (\texttt{sys.regionrestriction}) & La suscripción Azure for Students del tenant UVa restringe despliegues a 5 regiones europeas, bloqueando \texttt{westeurope}. & Servicios cognitivos y Blob en \texttt{germanywestcentral}; App Service F1 en \texttt{italynorth}. \\
+\texttt{RegionDoesNotAllow\-Provisioning} en SQL Server & \texttt{italynorth}, \texttt{germanywestcentral} y \texttt{polandcentral} no admitían nuevos servidores SQL en ese momento. & Creación del servidor \texttt{sql-sido-bec-sog26} en \texttt{belgiumcentral} (dentro de las 5 regiones permitidas). \\
+\texttt{ProvisioningDisabled} con \texttt{-{}-use-free-limit} & La oferta Serverless gratuita \texttt{GP\_S\_Gen5} no estaba habilitada en \texttt{belgiumcentral} ni \texttt{denmarkeast}. & Creación de \texttt{sqldb-quejas-uva} mediante \texttt{-{}-edition Free -{}-service-objective Free} (0\,USD). \\
+Cuota 0 TPM en \texttt{gpt-5.4-mini} y \texttt{gpt-4o-mini} & Limitación de cuota para los modelos recientes en la suscripción docente. & Despliegue de \texttt{gpt-4.1-mini} (\texttt{GlobalStandard}) compatible con Responses API \texttt{v1}. \\
+Lentitud en carga masiva con \texttt{pymssql} & Abrir una conexión TLS por cada \texttt{INSERT/UPDATE} elevaba la carga de 150 filas a más de 3 minutos. & Context manager \texttt{db.conexion\_compartida()} con caché por hilo, completando la carga y el lote en segundos. \\
+Sesgo inicial de reglas (42\,\%) e IA (54\,\%) & Reglas escuetas derivaban casos a \texttt{otros} y el prompt \textit{zero-shot} sobre-predecía \texttt{entrega}. & Ampliación léxica de \texttt{REGLAS\_POR\_TIPO} alcanzando el \textbf{76,0\,\%} de acierto sin consumir tokens extra. \\
+Entra ID en Cognitive y Azure SQL & Los endpoints regionales genéricos rechazaban Entra ID y \texttt{pymssql}/FreeTDS no admite tokens AD. & Subdominios propios + RBAC para 5 servicios (\textit{keyless}); T-SQL protegido en App Settings y separación \texttt{GO} para \texttt{CREATE VIEW}. \\
+\bottomrule
+\end{tabularx}
+\caption{Registro de incidencias técnicas resueltas durante el desarrollo y despliegue.}
+\end{table}
+
+\end{document}

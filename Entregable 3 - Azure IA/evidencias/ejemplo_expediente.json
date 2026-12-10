@@ -1,0 +1,31 @@
+{
+  "fecha_utc": "2026-12-07T16:01:58.916739+00:00",
+  "archivo_original": "baja_es.jpg",
+  "blob_imagen": "1014605039ad483db794b45946d142c7.jpg",
+  "ocr": "Me han subido la tarifa sin aviso.\n¿Cómo puedo darme de baja de la suscripción?\nLes ruego que me indiquen los pasos.",
+  "traduccion": {
+    "idioma": "es",
+    "confianza": 1.0,
+    "texto_es": "Me han subido la tarifa sin aviso.\n¿Cómo puedo darme de baja de la suscripción?\nLes ruego que me indiquen los pasos."
+  },
+  "analisis": {
+    "sentimiento": "neutral",
+    "etiqueta": "Neutro",
+    "puntuaciones": {
+      "Positivo": 0.01,
+      "Neutro": 0.81,
+      "Negativo": 0.18
+    },
+    "frases": [
+      "suscripción",
+      "tarifa",
+      "aviso",
+      "baja",
+      "pasos"
+    ]
+  },
+  "tipo": "baja",
+  "respuesta": "Estimado cliente,\n\nLamentamos que haya decidido cancelar su suscripción y agradecemos que nos haya informado. Para poder orientarle adecuadamente, por favor, facilítenos su nombre completo y el correo electrónico asociado a su cuenta. Con estos datos, le indicaremos los pasos correspondientes para proceder con la baja.\n\nQuedamos a la espera de su respuesta para ayudarle.\n\nAtentamente,  \nEquipo de Atención al Cliente",
+  "respuesta_es": "Estimado cliente,\n\nLamentamos que haya decidido cancelar su suscripción y agradecemos que nos haya informado. Para poder orientarle adecuadamente, por favor, facilítenos su nombre completo y el correo electrónico asociado a su cuenta. Con estos datos, le indicaremos los pasos correspondientes para proceder con la baja.\n\nQuedamos a la espera de su respuesta para ayudarle.\n\nAtentamente,  \nEquipo de Atención al Cliente",
+  "servicios_simulados": []
+}

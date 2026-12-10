@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "webhookUrl": {
+      "type": "string",
+      "defaultValue": "https://app-crm-uva-sog26.azurewebsites.net/api/webhook-correo"
+    },
+    "webhookToken": {
+      "type": "securestring",
+      "defaultValue": "<COPIAR_CORREO_WEBHOOK_TOKEN>"
+    }
+  },
+  "triggers": {
+    "Cuando_llega_un_nuevo_correo_V3": {
+      "type": "ApiConnectionNotification",
+      "inputs": {
+        "host": {
+          "connection": {
+            "name": "@parameters('$connections')['office365']['connectionId']"
+          }
+        },
+        "fetch": {
+          "pathTemplate": {
+            "template": "/v3/Mail/OnNewEmail"
+          },
+          "queries": {
+            "folderPath": "Inbox",
+            "importance": "Any",
+            "includeAttachments": true
+          }
+        }
+      }
+    }
+  },
+  "actions": {
+    "Enviar_a_CRM_Quejas_Azure": {
+      "type": "Http",
+      "inputs": {
+        "method": "POST",
+        "uri": "@parameters('webhookUrl')",
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Webhook-Token": "@parameters('webhookToken')"
+        },
+        "body": {
+          "message_id": "@triggerBody()?['internetMessageId']",
+          "asunto": "@triggerBody()?['subject']",
+          "cuerpo": "@triggerBody()?['bodyPreview']",
+          "fecha": "@triggerBody()?['receivedDateTime']",
+          "producto": "general",
+          "adjunto_base64": "@first(triggerBody()?['attachments'])?['contentBytes']",
+          "adjunto_nombre": "@first(triggerBody()?['attachments'])?['name']"
+        }
+      }
+    }
+  }
+}

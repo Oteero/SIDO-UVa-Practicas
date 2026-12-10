@@ -1,0 +1,9 @@
+{
+  "version": "4.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../Entregable2_Olist_PowerBI.SemanticModel"
+    },
+    "byConnection": null
+  }
+}

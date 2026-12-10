@@ -1,0 +1,33 @@
+-- Medidas DAX listas para copiar en Power BI Desktop sobre la tabla vw_quejas_powerbi
+
+Total Quejas = COUNTROWS(vw_quejas_powerbi)
+
+Quejas Negativas = SUM(vw_quejas_powerbi[es_negativa])
+
+% Negativas = DIVIDE([Quejas Negativas], [Total Quejas], 0)
+
+Quejas Texto = CALCULATE(COUNTROWS(vw_quejas_powerbi), vw_quejas_powerbi[formato] = "texto")
+
+Quejas Foto OCR = CALCULATE(COUNTROWS(vw_quejas_powerbi), vw_quejas_powerbi[formato] = "foto")
+
+Idiomas Distintos = DISTINCTCOUNT(vw_quejas_powerbi[idioma])
+
+Exactitud Reglas % =
+DIVIDE(
+    CALCULATE(SUM(vw_quejas_powerbi[acierto_reglas]), vw_quejas_powerbi[en_evaluacion] = 1),
+    CALCULATE(COUNTROWS(vw_quejas_powerbi), vw_quejas_powerbi[en_evaluacion] = 1),
+    0
+)
+
+Exactitud IA % =
+DIVIDE(
+    CALCULATE(SUM(vw_quejas_powerbi[acierto_ia]), vw_quejas_powerbi[en_evaluacion] = 1),
+    CALCULATE(COUNTROWS(vw_quejas_powerbi), vw_quejas_powerbi[en_evaluacion] = 1),
+    0
+)
+
+Latencia Media Reglas (ms) = AVERAGE(vw_quejas_powerbi[tiempo_reglas_ms])
+
+Latencia Media IA (ms) = AVERAGE(vw_quejas_powerbi[tiempo_ia_ms])
+
+Tokens IA Totales = SUM(vw_quejas_powerbi[tokens_ia])

@@ -1,0 +1,98 @@
+{
+  "id": 0,
+  "resourcePackages": [],
+  "sections": [
+    {
+      "id": 0,
+      "name": "ReportSection1",
+      "displayName": "Operaciones Inmobiliarias",
+      "ordinal": 0,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 16,
+          "z": 1,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\":\"kpiOps\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":16,\"z\":1,\"width\":200,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Operaciones.Total Operaciones\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"o\",\"Entity\":\"Operaciones\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"o\"}},\"Property\":\"Total Operaciones\"},\"Name\":\"Operaciones.Total Operaciones\"}]},\"objects\":{\"labels\":[{\"properties\":{\"labelDisplayUnits\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Operaciones Únicas'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 230,
+          "y": 16,
+          "z": 2,
+          "width": 230,
+          "height": 110,
+          "config": "{\"name\":\"kpiVolVenta\",\"layouts\":[{\"id\":0,\"position\":{\"x\":230,\"y\":16,\"z\":2,\"width\":230,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Operaciones.Volumen Ventas (USD)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"o\",\"Entity\":\"Operaciones\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"o\"}},\"Property\":\"Volumen Ventas (USD)\"},\"Name\":\"Operaciones.Volumen Ventas (USD)\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Volumen Ventas'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 470,
+          "y": 16,
+          "z": 3,
+          "width": 215,
+          "height": 110,
+          "config": "{\"name\":\"kpiMedVenta\",\"layouts\":[{\"id\":0,\"position\":{\"x\":470,\"y\":16,\"z\":3,\"width\":215,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Operaciones.Precio Medio Venta (USD)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"o\",\"Entity\":\"Operaciones\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"o\"}},\"Property\":\"Precio Medio Venta (USD)\"},\"Name\":\"Operaciones.Precio Medio Venta (USD)\"}]},\"objects\":{\"labels\":[{\"properties\":{\"labelDisplayUnits\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Precio Medio Venta'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 695,
+          "y": 16,
+          "z": 4,
+          "width": 215,
+          "height": 110,
+          "config": "{\"name\":\"kpiMedAlq\",\"layouts\":[{\"id\":0,\"position\":{\"x\":695,\"y\":16,\"z\":4,\"width\":215,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Operaciones.Precio Medio Alquiler (USD)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"o\",\"Entity\":\"Operaciones\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"o\"}},\"Property\":\"Precio Medio Alquiler (USD)\"},\"Name\":\"Operaciones.Precio Medio Alquiler (USD)\"}]},\"objects\":{\"labels\":[{\"properties\":{\"labelDisplayUnits\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Precio Medio Alquiler'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 920,
+          "y": 16,
+          "z": 5,
+          "width": 165,
+          "height": 110,
+          "config": "{\"name\":\"slicerOperacion\",\"layouts\":[{\"id\":0,\"position\":{\"x\":920,\"y\":16,\"z\":5,\"width\":165,\"height\":110}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Operaciones.Operacion\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"o\",\"Entity\":\"Operaciones\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"o\"}},\"Property\":\"Operacion\"},\"Name\":\"Operaciones.Operacion\"}]},\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Operación'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1095,
+          "y": 16,
+          "z": 6,
+          "width": 165,
+          "height": 110,
+          "config": "{\"name\":\"slicerPropiedad\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1095,\"y\":16,\"z\":6,\"width\":165,\"height\":110}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Operaciones.Propiedad\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"o\",\"Entity\":\"Operaciones\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"o\"}},\"Property\":\"Propiedad\"},\"Name\":\"Operaciones.Propiedad\"}]},\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Propiedad'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 140,
+          "z": 7,
+          "width": 615,
+          "height": 300,
+          "config": "{\"name\":\"barCiudad\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":140,\"z\":7,\"width\":615,\"height\":300}}],\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Operaciones.Ciudad\",\"active\":true}],\"Series\":[{\"queryRef\":\"Operaciones.Propiedad\"}],\"Y\":[{\"queryRef\":\"Operaciones.Volumen Total (USD)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"o\",\"Entity\":\"Operaciones\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"o\"}},\"Property\":\"Ciudad\"},\"Name\":\"Operaciones.Ciudad\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"o\"}},\"Property\":\"Propiedad\"},\"Name\":\"Operaciones.Propiedad\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"o\"}},\"Property\":\"Volumen Total (USD)\"},\"Name\":\"Operaciones.Volumen Total (USD)\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"o\"}},\"Property\":\"Volumen Total (USD)\"}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Volumen (USD) por Ciudad y Propiedad'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 452,
+          "z": 8,
+          "width": 615,
+          "height": 248,
+          "config": "{\"name\":\"lineMensual\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":452,\"z\":8,\"width\":615,\"height\":248}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Operaciones.Anio_Mes\",\"active\":true}],\"Y\":[{\"queryRef\":\"Operaciones.Total Operaciones\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"o\",\"Entity\":\"Operaciones\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"o\"}},\"Property\":\"Anio_Mes\"},\"Name\":\"Operaciones.Anio_Mes\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"o\"}},\"Property\":\"Total Operaciones\"},\"Name\":\"Operaciones.Total Operaciones\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"o\"}},\"Property\":\"Anio_Mes\"}}}]},\"objects\":{\"labels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Evolución Mensual de Operaciones'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 140,
+          "z": 9,
+          "width": 610,
+          "height": 560,
+          "config": "{\"name\":\"mapEuropa\",\"layouts\":[{\"id\":0,\"position\":{\"x\":650,\"y\":140,\"z\":9,\"width\":610,\"height\":560}}],\"singleVisual\":{\"visualType\":\"map\",\"projections\":{\"Category\":[{\"queryRef\":\"Operaciones.Ciudad\",\"active\":true}],\"Size\":[{\"queryRef\":\"Operaciones.Total Operaciones\"}],\"Tooltips\":[{\"queryRef\":\"Operaciones.Pais\"},{\"queryRef\":\"Operaciones.Volumen Total (USD)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"o\",\"Entity\":\"Operaciones\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"o\"}},\"Property\":\"Ciudad\"},\"Name\":\"Operaciones.Ciudad\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"o\"}},\"Property\":\"Total Operaciones\"},\"Name\":\"Operaciones.Total Operaciones\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"o\"}},\"Property\":\"Pais\"},\"Name\":\"Operaciones.Pais\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"o\"}},\"Property\":\"Volumen Total (USD)\"},\"Name\":\"Operaciones.Volumen Total (USD)\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Mapa de Operaciones en Europa'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    }
+  ],
+  "config": "{\"version\":\"5.55\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY18SU07\",\"version\":\"3.22\",\"type\":2}},\"activeSectionIndex\":0}"
+}
